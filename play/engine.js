@@ -1,0 +1,84 @@
+'use strict';
+// Shared shell for AIMade's own games: canvas sizing, loop, input, sound, score, best score and sharing.
+// A game file calls Play({reset,update,draw,tap,move,key}) and talks back through the object it receives.
+(()=>{
+const W=400,H=640,$=id=>document.getElementById(id);
+const games=window.AIMadeGames,slug=document.body.dataset.game,info=games.find(g=>g.slug===slug);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const en=store.get('aimade_lang')==='en'?1:0,T=(zh,e)=>en?e:zh,tx=p=>p[en],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BEST='aimade_best_v1:'+slug,readBest=()=>Math.max(0,Number(store.get(BEST))||0);
+const canvas=$('game'),g=canvas.getContext('2d'),panel=$('panel');
+let bleed=0,def=null,state='ready',score=0,shake=0,bits=[],notes=[],last=0,muted=store.get('aimade_mute')===true,audio=null,overAt=0,scale=1;
+
+function fit(){
+  const box=$('stage').getBoundingClientRect(),s=Math.min(box.width/W,box.height/H),dpr=Math.min(window.devicePixelRatio||1,2.5);
+  // Tall phones show up to 100 extra units of scenery above and below the 400 x 640 play area.
+  bleed=Math.min(100,Math.max(0,(box.height/s-H)/2));const h=H+bleed*2;
+  canvas.style.width=W*s+'px';canvas.style.height=h*s+'px';canvas.width=Math.round(W*s*dpr);canvas.height=Math.round(h*s*dpr);scale=canvas.width/W;
+}
+function tone(freq,dur=.12,type='triangle',vol=.16,to=0,wait=0){
+  if(muted||!audio)return;const t=audio.currentTime+wait,o=audio.createOscillator(),v=audio.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);
+  v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v).connect(audio.destination);o.start(t);o.stop(t+dur);
+}
+function wake(){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume()}catch{}}
+const api={W,H,T,en,calm,g,tone,
+  rand:(a,b)=>a+Math.random()*(b-a),pick:a=>a[Math.floor(Math.random()*a.length)],clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),
+  get score(){return score},add(n){score+=n;$('score').textContent=score},
+  good(n=0){tone(520*2**(Math.min(n,12)/12),.13);tone(780*2**(Math.min(n,12)/12),.16,'triangle',.1,0,.05)},bad(){tone(190,.28,'sawtooth',.12,70)},
+  shake(n){if(!calm)shake=n},
+  burst(x,y,colors,n=14,power=170){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=power*(.3+Math.random()*.7);bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-power*.4,r:2+Math.random()*4,c:colors[i%colors.length],t:.7})}},
+  note(text,x,y,color='#fff',size=26){notes.push({text,x,y,color,size,t:.9})},
+  box(x,y,w,h,r,fill,stroke,line=2){g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.min(r,Math.max(0,w)/2,Math.max(0,h)/2));if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}},
+  dot(x,y,r,fill){g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=fill;g.fill()},
+  text(s,x,y,size,color,align='center',weight=900){g.font=`${weight} ${size}px "Space Grotesk","Noto Sans TC",system-ui,sans-serif`;g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.fillText(s,x,y)},
+  over(){if(state!=='play')return;state='over';overAt=performance.now();api.bad();api.shake(9);try{navigator.vibrate?.(60)}catch{}setTimeout(showOver,750)}
+};
+function start(){wake();score=0;bits=[];notes=[];shake=0;$('score').textContent=0;def.reset();state='play';panel.hidden=true;document.body.dataset.state='play';canvas.focus({preventScroll:true});window.scrollTo(0,0)}
+const button=(label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+function showReady(){
+  document.body.dataset.state='ready';const best=readBest(),card=el('div','card');
+  card.append(el('h2','',tx(info.title)),el('p','',tx(info.how)));if(best)card.append(el('p','best',`${T('你的最佳','Your best')} ${best} ${tx(info.unit)}`));
+  const go=button(T('開始玩','Play'),'go',start);card.append(go);panel.replaceChildren(card);panel.hidden=false;go.focus({preventScroll:true});
+}
+function showOver(){
+  document.body.dataset.state='over';const old=readBest(),record=score>old;if(record)store.set(BEST,score);
+  const card=el('div','card');card.append(el('p','kicker',record?T('新紀錄！','New record!'):tx(info.title)),el('p','big',score),el('p','unit',tx(info.unit)),el('p','best',record?(old?`${T('上次最佳','Previous best')} ${old}`:T('第一個紀錄，記下了。','First score saved.')):`${T('你的最佳','Your best')} ${old}`));
+  const again=button(T('再玩一次','Play again'),'go',start),share=button(T('分享成績','Share score'),'alt',shareScore),row=el('div','row');row.append(again,share);
+  const next=el('div','next');next.append(el('p','',T('換一款玩','Try another')));const list=el('div','next-list');
+  games.filter(x=>x.slug!==slug).sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{const a=el('a');a.href='/play/'+x.slug+'/';const i=el('img');i.src='/play/'+x.slug+'/cover.jpg';i.alt='';i.width=120;i.height=63;a.append(i,el('span','',tx(x.title)));list.append(a)});
+  next.append(list);card.append(row,next);panel.replaceChildren(card);panel.hidden=false;again.focus({preventScroll:true});if(record)[0,.1,.2].forEach((d,i)=>tone(523*[1,1.26,1.5][i],.2,'triangle',.14,0,d));
+}
+async function shareScore(e){
+  const url='https://aimade.world/play/'+slug+'/',text=T(`我在《${info.title[0]}》拿到 ${score} ${info.unit[0]}，換你試試！`,`I scored ${score} ${info.unit[1]} in ${info.title[1]}. Your turn!`),b=e.currentTarget;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text,url});return}catch(err){if(err.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text+' '+url);b.textContent=T('已複製，去貼上吧','Copied. Paste it anywhere')}catch{b.textContent=T('未能複製，請複製網址','Copy failed. Copy the address instead')}
+}
+function frame(now){
+  const dt=Math.min((now-last)/1000||0,1/30);last=now;
+  if(state==='play')def.update(dt);else if(state==='over')def.after?.(dt);
+  bits=bits.filter(b=>(b.t-=dt)>0);bits.forEach(b=>{b.vy+=520*dt;b.x+=b.vx*dt;b.y+=b.vy*dt});notes=notes.filter(n=>(n.t-=dt)>0);notes.forEach(n=>n.y-=46*dt);shake=Math.max(0,shake-26*dt);
+  g.setTransform(scale,0,0,scale,0,bleed*scale);g.save();if(shake)g.translate(api.rand(-shake,shake),api.rand(-shake,shake));
+  def.draw(g,now/1000);
+  bits.forEach(b=>{g.globalAlpha=Math.min(1,b.t*2.5);api.dot(b.x,b.y,b.r,b.c)});g.globalAlpha=1;
+  notes.forEach(n=>{g.globalAlpha=Math.min(1,n.t*2.5);g.lineJoin='round';g.font=`900 ${n.size}px "Space Grotesk","Noto Sans TC",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=6;g.strokeStyle='#0f1222cc';g.strokeText(n.text,n.x,n.y);g.fillStyle=n.color;g.fillText(n.text,n.x,n.y)});g.globalAlpha=1;
+  g.restore();requestAnimationFrame(frame);
+}
+const at=e=>{const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*W/r.width-bleed]};
+let held=false;
+canvas.addEventListener('pointerdown',e=>{if(state!=='play'||!e.isPrimary)return;e.preventDefault();wake();held=true;try{canvas.setPointerCapture(e.pointerId)}catch{}const p=at(e);def.tap?.(...p);def.move?.(...p)});
+canvas.addEventListener('pointermove',e=>{if(state==='play'&&e.isPrimary&&(held||e.pointerType==='mouse'&&def.hover))def.move?.(...at(e))});
+for(const k of ['pointerup','pointercancel'])canvas.addEventListener(k,()=>{held=false;def?.release?.()});
+api.keys={};
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;const nav=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(e.key);
+  if(state!=='play'||e.target.closest?.('button,a'))return;if(nav)e.preventDefault();api.keys[e.key]=true;
+  if(def.key)def.key(e.key);else if([' ','Enter'].includes(e.key)&&!e.repeat){wake();def.tap?.(W/2,H/2)}
+});
+addEventListener('keyup',e=>{api.keys[e.key]=false});addEventListener('blur',()=>{api.keys={};held=false});
+function paintMute(){$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',T('靜音','Mute'));$('mute').dataset.off=muted}
+$('mute').addEventListener('click',()=>{muted=!muted;store.set('aimade_mute',muted);paintMute();wake()});
+if(en){document.documentElement.lang='en';document.title=info.title[1]+' · AIMade';$('aboutTitle').textContent=info.title[1];$('aboutLine').textContent=info.line[1];$('aboutHow').textContent=info.how[1];$('howLabel').textContent='How to play';$('moreLabel').textContent='More games';$('homeLabel').textContent='More games';$('madeNote').textContent='Made by AIMade with AI. Best scores stay in this browser only.';document.querySelectorAll('[data-more]').forEach(n=>{n.textContent=tx(games.find(x=>x.slug===n.dataset.more).title)})}
+window.Play=make=>{def=make(api);def.reset();paintMute();fit();new ResizeObserver(fit).observe($('stage'));showReady();requestAnimationFrame(frame);window.PlayState={get state(){return state},get score(){return score},def,start}};
+})();

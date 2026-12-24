@@ -31,6 +31,15 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - Fourteen event-dispatch regressions now exercise the actual registered document listener (including nested icon clicks, moderator restore/trash and ordinary category controls), rather than only calling action functions directly. Eleven reproduce the old bug before the fix; all 167 offline checks pass after it.
 - This is a frontend-only repair. Keep the sidebar/weekly-picks design, moderation schema and existing data. Browser verification opens and cancels confirmation dialogs, without executing publication, deletion or other production writes.
 
+## Built-in games (December 24)
+- `play/` holds AIMade's own first-party games. This does not change the product decision against hosting user-submitted code: nothing uploaded by a member runs here.
+- `play/games.js` is the single list (order, texts in both languages, colour). The home wall (`assets/arcade.js`) and every game page read it. After editing, run `node tools/build-play.cjs`; it writes `play/<slug>/index.html` and the game entries in `sitemap.xml`. `npm test` fails if they are stale.
+- `play/engine.js` is the shared shell (400 x 640 play area, input, sound, overlays, sharing); each `play/<slug>/game.js` only holds rules and drawing.
+- Covers are drawn in `tools/covers.html` and photographed by `python tools/build-covers.py` (Edge or Chrome, plus Pillow) into `cover.jpg` and `og.jpg`. Each game has a real address with its own title and preview image; community works still use hash routes and the generic card.
+- Game pages allow only same-origin scripts and make no network calls. Best scores (`aimade_best_v1:<slug>`) and mute live in localStorage and are never uploaded, so there is no shared leaderboard.
+- Bump `V` in `tools/build-play.cjs` and the `?v=` values in `index.html` when game files change.
+- The site's own listing is excluded from recommendations, and "本週精選" becomes "推薦作品" once `featured.js` is over 14 days old.
+
 ## Local preview and checks
 ```
 python -m http.server 4173 --bind 127.0.0.1
