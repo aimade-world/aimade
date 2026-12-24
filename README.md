@@ -36,9 +36,18 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - `play/games.js` is the single list (order, texts in both languages, colour). The home wall (`assets/arcade.js`) and every game page read it. After editing, run `node tools/build-play.cjs`; it writes `play/<slug>/index.html` and the game entries in `sitemap.xml`. `npm test` fails if they are stale.
 - `play/engine.js` is the shared shell (400 x 640 play area, input, sound, overlays, sharing); each `play/<slug>/game.js` only holds rules and drawing.
 - Covers are drawn in `tools/covers.html` and photographed by `python tools/build-covers.py` (Edge or Chrome, plus Pillow) into `cover.jpg` and `og.jpg`. Each game has a real address with its own title and preview image; community works still use hash routes and the generic card.
-- Game pages allow only same-origin scripts and make no network calls. Best scores (`aimade_best_v1:<slug>`) and mute live in localStorage and are never uploaded, so there is no shared leaderboard.
+- Game pages allow only same-origin scripts and may connect only to the backend. Best scores (`aimade_best_v1:<slug>`) and mute live in localStorage; a score leaves the browser only when the player joins the leaderboard.
 - Bump `V` in `tools/build-play.cjs` and the `?v=` values in `index.html` when game files change.
 - The site's own listing is excluded from recommendations, and "本週精選" becomes "推薦作品" once `featured.js` is over 14 days old.
+
+## Leaderboard and traffic totals (December 24)
+- Backend: `20261224_arcade_scores_and_traffic.sql`, additive and one-time. Apply it before publishing the matching frontend; without it the pages simply hide boards and counts. Its tables are in the unexposed `aimade_internal` schema, reached only through the `arcade_*` functions.
+- `play/board.js` is the only file that talks to it, without a login. Previews read but never write.
+- Joining is optional and needs a nickname, not an account. The server issues each round and its start time, uses it once, and rejects scores faster than the per-game limit in `arcade_games`. Scores are still reported by the browser: this stops casual cheating, not a determined one.
+- A new game needs a row in `arcade_games` as well as an entry in `play/games.js`.
+- Totals are real counts: visitors are unique addresses per day (so a sum of daily visitors), views are page loads, plays are issued rounds. Hourly limits apply per address. Addresses are stored only as hashes with a daily random salt, purged at the first request of the next day.
+- Administrators see 14 days of traffic, rounds per game and recent names in `#admin`, and can hide a player there.
+- Local test: create a database named `aimade_arcade_qa` on a throwaway PostgreSQL and run `supabase/tests/20261224_arcade_local.sql` with psql. Never run it on Supabase.
 
 ## Local preview and checks
 ```

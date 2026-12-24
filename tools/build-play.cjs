@@ -1,13 +1,13 @@
 // Writes play/<slug>/index.html for every entry in play/games.js, plus the game addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),V='20261224a';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),V='20261224b';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page=g=>{const url=`https://aimade.world/play/${g.slug}/`,title=esc(g.title[0]),line=esc(g.line[0]);return `<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ulntmokjyvbxmkdejagt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f1222">
 <title>${title}｜免費網頁小遊戲 · AIMade</title>
@@ -26,6 +26,7 @@ const page=g=>{const url=`https://aimade.world/play/${g.slug}/`,title=esc(g.titl
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/play/play.css?v=${V}">
 <script defer src="/play/games.js?v=${V}"></script>
+<script defer src="/play/board.js?v=${V}"></script>
 <script defer src="/play/engine.js?v=${V}"></script>
 <script defer src="/play/${g.slug}/game.js?v=${V}"></script>
 </head>
@@ -33,7 +34,7 @@ const page=g=>{const url=`https://aimade.world/play/${g.slug}/`,title=esc(g.titl
 <header class="bar"><div class="side"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="homeLabel">更多遊戲</span></a></div><output id="score" aria-label="分數 / Score">0</output><div class="side"><button type="button" id="mute" aria-pressed="false" aria-label="靜音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 10l4 4M21 10l-4 4"/></svg></button></div></header>
 <main>
 <div id="stage"><canvas id="game" tabindex="0" role="img" aria-label="${title}"></canvas><div id="panel"><div class="card"><h2>${title}</h2><noscript><p>這個遊戲需要 JavaScript。</p></noscript></div></div></div>
-<section class="about"><h1 id="aboutTitle">${title}</h1><p id="aboutLine">${line}</p><h2 id="howLabel">玩法</h2><p id="aboutHow">${esc(g.how[0])}</p><h2 id="moreLabel">更多遊戲</h2><ul class="more">${games.filter(x=>x!==g).map(x=>`<li><a href="/play/${x.slug}/"><img src="/play/${x.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="${x.slug}">${esc(x.title[0])}</span></a></li>`).join('')}</ul><p class="made" id="madeNote">AIMade 用 AI 製作。最佳成績只存在你這個瀏覽器。</p></section>
+<section class="about"><div id="board" hidden></div><h1 id="aboutTitle">${title}</h1><p id="aboutLine">${line}</p><h2 id="howLabel">玩法</h2><p id="aboutHow">${esc(g.how[0])}</p><h2 id="moreLabel">更多遊戲</h2><ul class="more">${games.filter(x=>x!==g).map(x=>`<li><a href="/play/${x.slug}/"><img src="/play/${x.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="${x.slug}">${esc(x.title[0])}</span></a></li>`).join('')}</ul><p class="made" id="madeNote">AIMade 用 AI 製作。你選擇上榜，成績才會送出。</p></section>
 </main>
 </body></html>
 `};

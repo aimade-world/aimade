@@ -8,7 +8,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return 
 const en=store.get('aimade_lang')==='en'?1:0,T=(zh,e)=>en?e:zh,tx=p=>p[en],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const BEST='aimade_best_v1:'+slug,readBest=()=>Math.max(0,Number(store.get(BEST))||0);
 const canvas=$('game'),g=canvas.getContext('2d'),panel=$('panel');
-let bleed=0,def=null,state='ready',score=0,shake=0,bits=[],notes=[],last=0,muted=store.get('aimade_mute')===true,audio=null,overAt=0,scale=1;
+let bleed=0,round=null,def=null,state='ready',score=0,shake=0,bits=[],notes=[],last=0,muted=store.get('aimade_mute')===true,audio=null,overAt=0,scale=1;
 
 function fit(){
   const box=$('stage').getBoundingClientRect(),s=Math.min(box.width/W,box.height/H),dpr=Math.min(window.devicePixelRatio||1,2.5);
@@ -34,7 +34,8 @@ const api={W,H,T,en,calm,g,tone,
   text(s,x,y,size,color,align='center',weight=900){g.font=`${weight} ${size}px "Space Grotesk","Noto Sans TC",system-ui,sans-serif`;g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.fillText(s,x,y)},
   over(){if(state!=='play')return;state='over';overAt=performance.now();api.bad();api.shake(9);try{navigator.vibrate?.(60)}catch{}setTimeout(showOver,750)}
 };
-function start(){wake();score=0;bits=[];notes=[];shake=0;$('score').textContent=0;def.reset();state='play';panel.hidden=true;document.body.dataset.state='play';canvas.focus({preventScroll:true});window.scrollTo(0,0)}
+function start(){wake();round=api_.start(slug);score=0;bits=[];notes=[];shake=0;$('score').textContent=0;def.reset();state='play';panel.hidden=true;document.body.dataset.state='play';canvas.focus({preventScroll:true});window.scrollTo(0,0)}
+const api_=window.AIMadeBoard,NAME='aimade_player_name',savedName=()=>{const n=store.get(NAME);return typeof n==='string'?n:''};
 const button=(label,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 function showReady(){
@@ -46,10 +47,40 @@ function showOver(){
   document.body.dataset.state='over';const old=readBest(),record=score>old;if(record)store.set(BEST,score);
   const card=el('div','card');card.append(el('p','kicker',record?T('新紀錄！','New record!'):tx(info.title)),el('p','big',score),el('p','unit',tx(info.unit)),el('p','best',record?(old?`${T('上次最佳','Previous best')} ${old}`:T('第一個紀錄，記下了。','First score saved.')):`${T('你的最佳','Your best')} ${old}`));
   const again=button(T('再玩一次','Play again'),'go',start),share=button(T('分享成績','Share score'),'alt',shareScore),row=el('div','row');row.append(again,share);
+  const rank=el('div','rank');if(score>0&&api_.live)joinBoard(rank,score,round);
   const next=el('div','next');next.append(el('p','',T('換一款玩','Try another')));const list=el('div','next-list');
   games.filter(x=>x.slug!==slug).sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{const a=el('a');a.href='/play/'+x.slug+'/';const i=el('img');i.src='/play/'+x.slug+'/cover.jpg';i.alt='';i.width=120;i.height=63;a.append(i,el('span','',tx(x.title)));list.append(a)});
-  next.append(list);card.append(row,next);panel.replaceChildren(card);panel.hidden=false;again.focus({preventScroll:true});if(record)[0,.1,.2].forEach((d,i)=>tone(523*[1,1.26,1.5][i],.2,'triangle',.14,0,d));
+  next.append(list);card.append(rank,row,next);panel.replaceChildren(card);panel.hidden=false;again.focus({preventScroll:true});if(record)[0,.1,.2].forEach((d,i)=>tone(523*[1,1.26,1.5][i],.2,'triangle',.14,0,d));
 }
+// First time: ask for a name. After that the same name is used and the row updates by itself.
+function joinBoard(box,points,ticket){
+  const send=async name=>{
+    box.replaceChildren(el('p','',T('正在登上排行榜…','Adding you to the board…')));
+    try{
+      const id=await ticket;if(!id)throw Error('arcade_offline');const r=await api_.submit(id,name,points);store.set(NAME,name);
+      const p=el('p','place',r.rank<=100?T(`本週第 ${r.rank} 名`,`No. ${r.rank} this week`):T('已記錄','Saved')),change=button(T('改名','Change name'),'link',()=>{store.set(NAME,'');box.replaceChildren(el('p','',T('下一局會再問你的名字。','You will be asked again after the next round.')))});
+      box.replaceChildren(p,el('p','small',T(`以「${name}」上榜`,`Playing as ${name}`)),change);showBoard();
+    }catch(e){
+      if(e.message==='arcade_name'){store.set(NAME,'');ask(T('這個名字不能用。請用 1 至 12 個字，不要用網址或電話。','That name cannot be used. Try 1 to 12 letters, no links or phone numbers.'));return}
+      box.replaceChildren(el('p','small',e.message==='arcade_rate'?T('這個網絡玩得太多了，稍後再上榜。','Too many rounds from this network. Try again later.'):T('這次未能上榜，成績已存在這個瀏覽器。','Could not reach the board. Your best is saved in this browser.')));
+    }
+  };
+  const ask=problem=>{
+    const form=el('form','join'),label=el('label','',T('登上排行榜','Join the board')),input=el('input'),go=el('button','',T('上榜','Join'));
+    input.id='playerName';label.htmlFor=input.id;input.maxLength=12;input.required=true;input.autocomplete='nickname';input.placeholder=T('你的暱稱','Your nickname');go.type='submit';
+    form.append(label,input,go,el('p','small',problem||T('暱稱會公開，請勿用真實姓名。','Nicknames are public. Please do not use your real name.')));
+    form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim().replace(/\s+/g,' ');if(name)send(name)});box.replaceChildren(form);if(problem)input.focus();
+  };
+  savedName()?send(savedName()):ask();
+}
+let boardData=null,boardSpan='week';
+function drawBoard(){
+  const box=$('board');if(!boardData){box.hidden=true;return}box.hidden=false;
+  const tabs=el('div','tabs');for(const [k,label] of [['week',T('本週','This week')],['all',T('歷來','All time')]]){const b=button(label,'',()=>{boardSpan=k;drawBoard()});b.setAttribute('aria-pressed',String(k===boardSpan));tabs.append(b)}
+  const rows=Array.isArray(boardData[boardSpan])?boardData[boardSpan]:[],list=el('ol');rows.forEach(r=>{const li=el('li');li.append(el('span','',r.name),el('b','',r.score));list.append(li)});
+  box.replaceChildren(el('h2','',T('排行榜','Leaderboard')),tabs,rows.length?list:el('p','',T('還沒有人上榜，第一名等你。','No scores yet. First place is open.')));
+}
+async function showBoard(){const d=await api_.board(slug);if(d){boardData=d;drawBoard()}}
 async function shareScore(e){
   const url='https://aimade.world/play/'+slug+'/',text=T(`我在《${info.title[0]}》拿到 ${score} ${info.unit[0]}，換你試試！`,`I scored ${score} ${info.unit[1]} in ${info.title[1]}. Your turn!`),b=e.currentTarget;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text,url});return}catch(err){if(err.name==='AbortError')return}}
@@ -73,12 +104,12 @@ for(const k of ['pointerup','pointercancel'])canvas.addEventListener(k,()=>{held
 api.keys={};
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const nav=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(e.key);
-  if(state!=='play'||e.target.closest?.('button,a'))return;if(nav)e.preventDefault();api.keys[e.key]=true;
+  if(state!=='play'||e.target.closest?.('button,a,input'))return;if(nav)e.preventDefault();api.keys[e.key]=true;
   if(def.key)def.key(e.key);else if([' ','Enter'].includes(e.key)&&!e.repeat){wake();def.tap?.(W/2,H/2)}
 });
 addEventListener('keyup',e=>{api.keys[e.key]=false});addEventListener('blur',()=>{api.keys={};held=false});
 function paintMute(){$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',T('靜音','Mute'));$('mute').dataset.off=muted}
 $('mute').addEventListener('click',()=>{muted=!muted;store.set('aimade_mute',muted);paintMute();wake()});
-if(en){document.documentElement.lang='en';document.title=info.title[1]+' · AIMade';$('aboutTitle').textContent=info.title[1];$('aboutLine').textContent=info.line[1];$('aboutHow').textContent=info.how[1];$('howLabel').textContent='How to play';$('moreLabel').textContent='More games';$('homeLabel').textContent='More games';$('madeNote').textContent='Made by AIMade with AI. Best scores stay in this browser only.';document.querySelectorAll('[data-more]').forEach(n=>{n.textContent=tx(games.find(x=>x.slug===n.dataset.more).title)})}
-window.Play=make=>{def=make(api);def.reset();paintMute();fit();new ResizeObserver(fit).observe($('stage'));showReady();requestAnimationFrame(frame);window.PlayState={get state(){return state},get score(){return score},def,start}};
+if(en){document.documentElement.lang='en';document.title=info.title[1]+' · AIMade';$('aboutTitle').textContent=info.title[1];$('aboutLine').textContent=info.line[1];$('aboutHow').textContent=info.how[1];$('howLabel').textContent='How to play';$('moreLabel').textContent='More games';$('homeLabel').textContent='More games';$('madeNote').textContent='Made by AIMade with AI. Your score is sent only if you join the board.';document.querySelectorAll('[data-more]').forEach(n=>{n.textContent=tx(games.find(x=>x.slug===n.dataset.more).title)})}
+window.Play=make=>{def=make(api);def.reset();paintMute();fit();new ResizeObserver(fit).observe($('stage'));showReady();showBoard();api_.visit(slug);requestAnimationFrame(frame);window.PlayState={get state(){return state},get score(){return score},def,start}};
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ulntmokjyvbxmkdejagt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0f1222">
 <title>車門即將關上｜免費網頁小遊戲 · AIMade</title>
@@ -20,15 +20,16 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%230f1222'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='bold'>A</text></svg>">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/play/play.css?v=20261224a">
-<script defer src="/play/games.js?v=20261224a"></script>
-<script defer src="/play/engine.js?v=20261224a"></script>
-<script defer src="/play/doors/game.js?v=20261224a"></script>
+<link rel="stylesheet" href="/play/play.css?v=20261224b">
+<script defer src="/play/games.js?v=20261224b"></script>
+<script defer src="/play/board.js?v=20261224b"></script>
+<script defer src="/play/engine.js?v=20261224b"></script>
+<script defer src="/play/doors/game.js?v=20261224b"></script>
 </head>
 <body data-game="doors" style="--c:#b3261e">
 <header class="bar"><div class="side"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span id="homeLabel">更多遊戲</span></a></div><output id="score" aria-label="分數 / Score">0</output><div class="side"><button type="button" id="mute" aria-pressed="false" aria-label="靜音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 10l4 4M21 10l-4 4"/></svg></button></div></header>
 <main>
 <div id="stage"><canvas id="game" tabindex="0" role="img" aria-label="車門即將關上"></canvas><div id="panel"><div class="card"><h2>車門即將關上</h2><noscript><p>這個遊戲需要 JavaScript。</p></noscript></div></div></div>
-<section class="about"><h1 id="aboutTitle">車門即將關上</h1><p id="aboutLine">嘟嘟嘟——這班車，趕得上嗎？</p><h2 id="howLabel">玩法</h2><p id="aboutHow">車門開夠闊時點一下衝進去。越極限越高分，撞到門就完了。</p><h2 id="moreLabel">更多遊戲</h2><ul class="more"><li><a href="/play/tram/"><img src="/play/tram/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="tram">叮叮疊疊樂</span></a></li><li><a href="/play/fishball/"><img src="/play/fishball/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="fishball">魚蛋串串</span></a></li><li><a href="/play/drip/"><img src="/play/drip/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="drip">避開冷氣水</span></a></li><li><a href="/play/neon/"><img src="/play/neon/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="neon">霓虹接線</span></a></li><li><a href="/play/colour/"><img src="/play/colour/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="colour">三秒記色</span></a></li></ul><p class="made" id="madeNote">AIMade 用 AI 製作。最佳成績只存在你這個瀏覽器。</p></section>
+<section class="about"><div id="board" hidden></div><h1 id="aboutTitle">車門即將關上</h1><p id="aboutLine">嘟嘟嘟——這班車，趕得上嗎？</p><h2 id="howLabel">玩法</h2><p id="aboutHow">車門開夠闊時點一下衝進去。越極限越高分，撞到門就完了。</p><h2 id="moreLabel">更多遊戲</h2><ul class="more"><li><a href="/play/tram/"><img src="/play/tram/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="tram">叮叮疊疊樂</span></a></li><li><a href="/play/fishball/"><img src="/play/fishball/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="fishball">魚蛋串串</span></a></li><li><a href="/play/drip/"><img src="/play/drip/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="drip">避開冷氣水</span></a></li><li><a href="/play/neon/"><img src="/play/neon/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="neon">霓虹接線</span></a></li><li><a href="/play/colour/"><img src="/play/colour/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span data-more="colour">三秒記色</span></a></li></ul><p class="made" id="madeNote">AIMade 用 AI 製作。你選擇上榜，成績才會送出。</p></section>
 </main>
 </body></html>
