@@ -43,6 +43,7 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 ## Night street redesign and live numbers (December 25)
 - Supersedes the November layout notes above: the site is dark (tokens in `:root` of `assets/app.css`, `--on` is text on light or yellow fills), the wide-screen sidebar is gone, and type filters show as chips at every width.
 - The home page opens on an inline SVG street drawn in `assets/arcade.js`. The tram, stall, sign and passer-by link to their games. Motion is CSS only and stops for reduced motion. `render()` builds the page once per language; `paint()` then swaps only numbers, cards and leaders so the scene does not restart.
+- "全部遊戲" holds the built-in games and up to 60 newest public works of the game type, taking turns, and the random pick draws from both. `loadSharedGames()` in `app.js` reads them on every home refresh with the same public-only filters as the picks; those cards open the work page.
 - `#ranks` and `#discover` are home-page anchors, not separate modes. The guide link leaves the phone tab bar and stays in the footer.
 - `20261225_arcade_live_numbers.sql` adds people online, visitors today and rounds per game. Apply it before publishing; without it those numbers are simply absent. A visible tab reports about once a minute with a random per-tab id; "online" means seen in the last 130 seconds, at most 20 tabs per address. Zero or missing numbers are never shown, and no number is ever invented.
 

@@ -91,7 +91,7 @@ function empty(title,body,action='reset',label='reset',error=false){return `<div
 function normalize(w){return {...w,details:w.details&&typeof w.details==='object'&&!Array.isArray(w.details)?w.details:{},likes_count:Number(w.likes_count)||0}}
 async function timed(query,ms=15000){const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),ms);try{return await query.abortSignal(ctrl.signal)}finally{clearTimeout(timer)}}
 async function loadWorks(reset=true){
-  const seq=++requestSeq;loading=true;if(reset){if(mode==='home')loadFeatured();else clearFeatured();updateBrowseHeading();offset=0;works=[];$('grid').innerHTML='<div class="skeleton" aria-hidden="true"></div>'.repeat(3)}$('status').textContent=t('loading');$('loadMore').hidden=true;
+  const seq=++requestSeq;loading=true;if(reset){if(mode==='home'){loadFeatured();loadSharedGames()}else clearFeatured();updateBrowseHeading();offset=0;works=[];$('grid').innerHTML='<div class="skeleton" aria-hidden="true"></div>'.repeat(3)}$('status').textContent=t('loading');$('loadMore').hidden=true;
   try{
     if(!sb)throw Error('SDK unavailable');
     if(mode==='mine'&&!user){$('grid').innerHTML=empty('navMine','needLogin','login','signin');$('status').textContent='';return}
@@ -123,6 +123,17 @@ function clearFeatured(){
 }
 // The site's own listing stays in the catalogue but never fills a recommendation slot.
 function isOwnHome(w){try{const u=new URL(w.link);return /^(www\.)?aimade\.world$/.test(u.hostname)&&u.pathname==='/'}catch{return false}}
+// Every public game shared by creators joins the games wall. Newest first; a failed read shows only the built-in ones.
+let sharedSeq=0;
+async function loadSharedGames(){
+  const wall=window.AIMadeArcade,seq=++sharedSeq;if(!wall?.share||!sb||mode!=='home')return;
+  try{
+    const {data,error}=await timed(sb.from('work_catalog').select(FEATURED_FIELDS).eq('category','game').eq('archived',false).eq('moderation_status','clear').order('created_at',{ascending:false}).order('id').range(0,59));
+    if(seq!==sharedSeq)return;if(error)throw error;
+    wall.share((data||[]).filter(w=>uuid(w.id)&&isPublicFeatured(w)&&!isOwnHome(w)).map(normalize).map(w=>({id:w.id,html:sharedGame(w)})));
+  }catch{if(seq===sharedSeq)wall.share([])}
+}
+function sharedGame(w){return `<a class="play-card" href="#work/${w.id}"><span class="play-cover">${cover(w)}</span><strong>${esc(w.title||t('untitled'))}</strong><span class="play-line">${esc(w.description||accessLabel(w)||'')}</span><span class="play-meta"><span>${esc(w.owner_name||t('anonymous'))}</span>${w.likes_count?`<span>♥ ${w.likes_count}</span>`:''}</span></a>`}
 async function loadFeatured(){
   // Never reuse an old public snapshot after a return, refresh or moderation change.
   clearFeatured();if(!sb||mode!=='home'||isFiltered())return;
