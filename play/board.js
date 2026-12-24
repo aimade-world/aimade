@@ -16,7 +16,15 @@ window.AIMadeBoard=(()=>{
   function player(){
     try{let id=JSON.parse(localStorage.getItem('aimade_player_v1'));if(!/^[0-9a-f-]{36}$/.test(id||'')){id=crypto.randomUUID();localStorage.setItem('aimade_player_v1',JSON.stringify(id))}return id}catch{return crypto.randomUUID()}
   }
-  return {live,
+  // One id per open tab, for the "online now" count. It is gone when the tab closes.
+  function tab(){try{let id=sessionStorage.getItem('aimade_tab');if(!id){id=crypto.randomUUID();sessionStorage.setItem('aimade_tab',id)}return id}catch{return tabId??=crypto.randomUUID()}}
+  let tabId;
+  // Says "still here" once a minute while the page is visible, then runs `after`.
+  function stay(page,after){
+    const ping=async()=>{if(document.visibilityState==='hidden')return;if(live)await quiet(call('arcade_ping',{p_page:typeof page==='function'?page():page,p_session:tab()}));after?.()};
+    ping();setInterval(ping,60000);document.addEventListener('visibilitychange',ping);
+  }
+  return {live,stay,
     visit:page=>live?quiet(call('arcade_visit',{p_page:page})):Promise.resolve(null),
     start:game=>live?quiet(call('arcade_start',{p_game:game})):Promise.resolve(null),
     submit:(round,name,score)=>call('arcade_submit',{p_round:round,p_player:player(),p_name:name,p_score:score}),

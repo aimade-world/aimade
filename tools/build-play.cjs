@@ -1,6 +1,6 @@
 // Writes play/<slug>/index.html for every entry in play/games.js, plus the game addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),V='20261224b';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),V='20261225a';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const page=g=>{const url=`https://aimade.world/play/${g.slug}/`,title=esc(g.title[0]),line=esc(g.line[0]);return `<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -9,7 +9,7 @@ const page=g=>{const url=`https://aimade.world/play/${g.slug}/`,title=esc(g.titl
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ulntmokjyvbxmkdejagt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f1222">
+<meta name="theme-color" content="#0e0a20">
 <title>${title}｜免費網頁小遊戲 · AIMade</title>
 <meta name="description" content="${line}免下載、免登入，手機和電腦都能玩。">
 <link rel="canonical" href="${url}">

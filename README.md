@@ -40,6 +40,12 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - Bump `V` in `tools/build-play.cjs` and the `?v=` values in `index.html` when game files change.
 - The site's own listing is excluded from recommendations, and "本週精選" becomes "推薦作品" once `featured.js` is over 14 days old.
 
+## Night street redesign and live numbers (December 25)
+- Supersedes the November layout notes above: the site is dark (tokens in `:root` of `assets/app.css`, `--on` is text on light or yellow fills), the wide-screen sidebar is gone, and type filters show as chips at every width.
+- The home page opens on an inline SVG street drawn in `assets/arcade.js`. The tram, stall, sign and passer-by link to their games. Motion is CSS only and stops for reduced motion. `render()` builds the page once per language; `paint()` then swaps only numbers, cards and leaders so the scene does not restart.
+- `#ranks` and `#discover` are home-page anchors, not separate modes. The guide link leaves the phone tab bar and stays in the footer.
+- `20261225_arcade_live_numbers.sql` adds people online, visitors today and rounds per game. Apply it before publishing; without it those numbers are simply absent. A visible tab reports about once a minute with a random per-tab id; "online" means seen in the last 130 seconds, at most 20 tabs per address. Zero or missing numbers are never shown, and no number is ever invented.
+
 ## Leaderboard and traffic totals (December 24)
 - Backend: `20261224_arcade_scores_and_traffic.sql`, additive and one-time. Apply it before publishing the matching frontend; without it the pages simply hide boards and counts. Its tables are in the unexposed `aimade_internal` schema, reached only through the `arcade_*` functions.
 - `play/board.js` is the only file that talks to it, without a login. Previews read but never write.

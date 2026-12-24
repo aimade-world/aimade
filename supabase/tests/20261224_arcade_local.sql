@@ -52,4 +52,14 @@ do $$begin assert not exists(select 1 from aimade_internal.arcade_limits where v
   update aimade_internal.arcade_salt set day=day-1;update aimade_internal.arcade_limits set day=day-1;update aimade_internal.arcade_rounds set started_at=started_at-interval '2 days';
   perform set_config('request.headers','{"cf-connecting-ip":"203.0.113.7"}',false);perform public.arcade_visit('home');
   assert (select count(*) from aimade_internal.arcade_salt)=1 and (select count(*) from aimade_internal.arcade_rounds)=0 and not exists(select 1 from aimade_internal.arcade_limits where day<aimade_internal.arcade_today()),'daily purge';end$$;
+\ir ../migrations/20261225_arcade_live_numbers.sql
+set role anon;
+select public.fails('select * from aimade_internal.arcade_online','permission denied');
+do $$declare r jsonb;i int;begin
+  perform public.arcade_ping('home','00000000-0000-4000-8000-0000000000e1');perform public.arcade_ping('tram','00000000-0000-4000-8000-0000000000e1');perform public.arcade_ping('drip','00000000-0000-4000-8000-0000000000e2');perform public.arcade_ping('<x>',gen_random_uuid());
+  r:=public.arcade_totals();assert r->>'online'='2' and r#>>'{games,tram,online}'='1' and r#>>'{games,tram,plays}'='5' and r#>>'{games,neon,plays}'='0' and r->>'today'='2',r::text;
+  for i in 1..40 loop perform public.arcade_ping('neon',gen_random_uuid());end loop;
+  assert public.arcade_totals()->>'online'='20','one address passed the crowd limit';end$$;
+reset role;update aimade_internal.arcade_online set seen_at=now()-interval '3 minutes';
+do $$begin assert public.arcade_totals()->>'online'='0','quiet tabs still online';update aimade_internal.arcade_online set seen_at=now()-interval '6 minutes';perform public.arcade_ping('home',gen_random_uuid());assert (select count(*) from aimade_internal.arcade_online)=1,'quiet tabs kept';end$$;
 select 'ARCADE_LOCAL_TEST_PASSED' result;
