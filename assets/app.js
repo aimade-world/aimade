@@ -3,6 +3,9 @@ const SB_URL='https://ulntmokjyvbxmkdejagt.supabase.co';
 const SB_KEY='sb_publishable_xmQTDQxS8vOUP0q8OTHFOQ_ymHOihp2';
 const $=id=>document.getElementById(id);
 const storage={get(k,f=null){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v)}catch{return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},remove(k){try{localStorage.removeItem(k)}catch{}}};
+// Links from the creators' page can set the language (?lang=) and start the form as a game (?new=game).
+// Both are read once and then taken out of the address, so a later reload does not undo the language button.
+const startType=(()=>{try{const q=new URLSearchParams(location.search);if(!q.has('lang')&&!q.has('new'))return null;const l=q.get('lang'),n=q.get('new');if(['zh','en'].includes(l))storage.set('aimade_lang',l);q.delete('lang');q.delete('new');const rest=q.toString();history.replaceState(null,'',location.pathname+(rest?'?'+rest:'')+location.hash);return n==='game'?'game':null}catch{return null}})();
 let lang=storage.get('aimade_lang','zh');if(!['zh','en'].includes(lang))lang='zh';
 const words={
 captchaRequired:['請先完成安全驗證；如未顯示，請按重新載入驗證。','Complete the security check first. If it is not visible, reload verification.'],captchaFailed:['安全驗證未通過或已過期，請完成新的驗證後重試。','Security verification failed or expired. Complete a new check and try again.'],
@@ -528,7 +531,7 @@ function fillEditor(d){
   if(editingCover){$('coverPreview').src=editingCover;$('coverPreview').hidden=$('removeCover').checked}
   $('removeCoverRow').hidden=!editingCover;$('rights').checked=false;updatePrompt();$('editorTitle').textContent=t(editId?'editTitle':'uploadTitle');$('publish').textContent=t(editId?'update':'publish');renderEditorContext();updateQualityHints();
 }
-function restoreDraft(){editorScope=scopeFor(user?.id);drafts=readDrafts();persistDrafts(drafts);const d=drafts.create;$('workForm').reset();fillEditor(d||{});dirty=false;$('draftStatus').textContent=d?t('draftRestored'):'';$('formStatus').textContent=''}
+function restoreDraft(){editorScope=scopeFor(user?.id);drafts=readDrafts();persistDrafts(drafts);const d=drafts.create;$('workForm').reset();fillEditor(d||(startType?{category:startType}:{}));dirty=false;$('draftStatus').textContent=d?t('draftRestored'):'';$('formStatus').textContent=''}
 function updatePrompt(){$('promptField').hidden=$('category').value!=='prompt';$('prompt').required=$('category').value==='prompt';}
 function guardEditorChange(){clearTimeout(draftTimer);if(dirty&&!saveDraft(false)){toast(t('draftFail'));return false}return !$('cover').files.length||confirm(t('switchCover'))}
 async function startEdit(id){

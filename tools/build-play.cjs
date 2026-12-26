@@ -1,8 +1,8 @@
-// Writes every game page in both languages (play/<slug>/ and en/play/<slug>/), the game links in the footer of
-// index.html and the game addresses in sitemap.xml, all from play/games.js.
+// Writes every game page in both languages (play/<slug>/ and en/play/<slug>/), the creators' page (share/ and
+// en/share/, from tools/share-page.cjs), the links in the footer of index.html and the addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
 // V is the cache version of the game files; DAY is the date search engines are told the pages last changed.
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),V='20261226a',DAY='2026-12-26',SITE='https://aimade.world';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261226a',DAY='2026-12-26',SITE='https://aimade.world';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=i=>(i?'/en':'')+'/play/',addr=(g,i)=>`${SITE}${base(i)}${g.slug}/`;
 const W={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],title:['｜免費網頁小遊戲 · AIMade',' – Free Browser Game, No Download · AIMade'],free:['免下載、免登入，手機和電腦都能玩。',' No download, no account. Plays on phones and computers.'],
@@ -53,10 +53,10 @@ const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i])
 `};
 const text=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
 const entry=(g,i)=>`<url>\n<loc>${addr(g,i)}</loc>\n<lastmod>${DAY}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>${i?'0.7':'0.8'}</priority>\n</url>\n`;
-const map=text('sitemap.xml').replace(/<url>\n<loc>https:\/\/aimade\.world\/(?:en\/)?play\/[\s\S]*?<\/url>\n/g,'').replace('</urlset>',[0,1].map(i=>games.map(g=>entry(g,i)).join('')).join('')+'</urlset>');
+const map=text('sitemap.xml').replace(/<url>\n<loc>https:\/\/aimade\.world\/(?:en\/)?(?:play|share)\/[\s\S]*?<\/url>\n/g,'').replace('</urlset>',[0,1].map(i=>`<url>\n<loc>${SITE}${share.path(i)}</loc>\n<lastmod>${DAY}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>${i?'0.8':'0.9'}</priority>\n</url>\n`).join('')+[0,1].map(i=>games.map(g=>entry(g,i)).join('')).join('')+'</urlset>');
 // Plain links in the page source, so a crawler that runs no script still finds every game.
-const foot=`<!--games:start--><div class="wrap footer-games" role="navigation" aria-label="遊戲 / Games">${games.map(g=>`<a href="/play/${g.slug}/" data-game="${g.slug}">${esc(g.title[0])}</a>`).join('')}</div><!--games:end-->`,MARK=/<!--games:start-->[\s\S]*?<!--games:end-->/,home=text('index.html');
+const foot=`<!--games:start--><div class="wrap footer-games" role="navigation" aria-label="遊戲 / Games">${games.map(g=>`<a href="/play/${g.slug}/" data-game="${g.slug}">${esc(g.title[0])}</a>`).join('')}<a href="/share/" data-share>${esc(share.words.foot[0])}</a></div><!--games:end-->`,MARK=/<!--games:start-->[\s\S]*?<!--games:end-->/,home=text('index.html');
 if(!MARK.test(home))throw Error('index.html has no <!--games:start--> … <!--games:end--> block');
-const files=[...[0,1].flatMap(i=>games.map(g=>[`${base(i).slice(1)}${g.slug}/index.html`,page(g,i)])),['sitemap.xml',map],['index.html',home.replace(MARK,()=>foot)]],check=process.argv.includes('--check');let stale=0;
+const files=[...[0,1].flatMap(i=>games.map(g=>[`${base(i).slice(1)}${g.slug}/index.html`,page(g,i)])),...[0,1].map(i=>[`${share.path(i).slice(1)}index.html`,share.page(i,{SITE,V,games})]),['sitemap.xml',map],['index.html',home.replace(MARK,()=>foot)]],check=process.argv.includes('--check');let stale=0;
 for(const [file,body] of files){const full=path.join(root,file),now=fs.existsSync(full)?text(file):'';if(now===body)continue;if(check){stale++;console.error('stale',file)}else{fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body);console.log('wrote',file)}}
 if(stale)process.exitCode=1;

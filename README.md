@@ -145,3 +145,9 @@ Frontend rollback can use Git revert to restore the prior commit; the additive c
 - Challenge links: the share button sends `?c=<score>`. The engine accepts only 1 to 99999, shows it on the start and result cards and sends it nowhere. Canonical addresses carry no query.
 - `tools/indexnow.cjs` asks the IndexNow engines (Bing and others) to read every sitemap address again; `/<key>.txt` proves ownership and is public by design. Run it only after a release is live. Google does not use IndexNow: use Search Console, which the meta tag in `index.html` already verifies.
 - The footer block is a `div`, not a `nav`: the narrow layout turns every bare `nav` into the fixed bottom bar.
+
+## Creators' page and entry points (December 26)
+- The owner's first aim is people listing their games; players come second. `share/` and `en/share/` are the pitch pages for creators: static, no scripts (`default-src 'none'`), written by `tools/build-play.cjs` from `tools/share-page.cjs`, styled by `share/share.css`. What they promise must stay true: free, link only, public at once, newest first on the wall, and they say plainly that the site is new.
+- Entry points on the home page (`assets/arcade.js`): a pill under the opening buttons, a last "your game goes here" tile on the wall (`play-card add-game`; it is not a game, so the count and the random pick leave it out) and a footer link (`data-share`).
+- `/?lang=zh|en&new=game#upload`: `app.js` saves the language, starts a fresh form with the type set to Games (a saved draft wins), then removes both parameters from the address so a reload does not undo the language button. A work filed under another type never reaches "全部遊戲", which is why the pitch pages preselect it.
+- Visits to the pitch pages are not counted: `arcade_visit` accepts only `home`, `work` and game slugs, so counting them needs a database change.
