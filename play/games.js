@@ -1,16 +1,35 @@
 // AIMade's own games. The home page and every game page read this list; order here is display order.
 // Every text is [中文, English]. After editing, run `node tools/build-play.cjs` to refresh the pages and sitemap.
+// `tips` are printed on the game page for players and search engines: keep them true to the rules in game.js.
 (root=>{root.AIMadeGames=[
   {slug:'tram',color:'#0f7a5c',title:['叮叮疊疊樂','Tram Stacker'],line:['看準就放，把電車一層一層疊上天。','Drop each deck and stack the tram into the sky.'],
-    how:['點一下放下車廂。對得越準，車廂越完整；連續對準三次會變闊。','Tap to drop a deck. Land it straight to keep its width; three perfect drops in a row win some back.'],unit:['層','decks'],tag:['手速','Timing']},
+    how:['點一下放下車廂。對得越準，車廂越完整；連續對準三次會變闊。','Tap to drop a deck. Land it straight to keep its width; three perfect drops in a row win some back.'],unit:['層','decks'],tag:['手速','Timing'],
+    tips:[['疊得越高，車廂來回得越快；先看準節奏再點。','The higher you go, the faster each deck swings. Watch the rhythm before you tap.'],
+      ['切走的部分不會回來，只有連續三次完美對準才能把闊度贏回一點。','A sliced-off edge is gone for good. Only three perfect drops in a row win some width back.'],
+      ['疊到 14 層天色轉黃昏，28 層入黑，42 層以上滿天星。','The sky turns to sunset at 14 decks, dusk at 28 and a full night sky past 42.']]},
   {slug:'fishball',color:'#c8321f',title:['魚蛋串串','Fishball Skewer'],line:['客人等著吃，按次序串好一串。','Hungry customers. Skewer the right snack in the right order.'],
-    how:['看上方訂單。輪到的小吃來到竹籤前面，就點一下串起來。串錯或超時會少一顆心。','Check the order. Tap when the next snack lines up with the skewer. A wrong snack or a slow order costs a heart.'],unit:['串','skewers'],tag:['手速','Timing']},
+    how:['看上方訂單。輪到的小吃來到竹籤前面，就點一下串起來。串錯或超時會少一顆心。','Check the order. Tap when the next snack lines up with the skewer. A wrong snack or a slow order costs a heart.'],unit:['串','skewers'],tag:['手速','Timing'],
+    tips:[['落空不扣心，串錯才扣。沒把握就等下一顆。','A miss costs nothing; only the wrong snack costs a heart. If unsure, wait for the next one.'],
+      ['頭三串每串三顆，之後變四顆，第十串起每串五顆。','The first three orders have three snacks, then four, and five from the tenth order on.'],
+      ['時間條變紅代表只剩不到三秒；超時會少一顆心，並換一張新訂單。','A red timer means under three seconds. Running out costs a heart and brings a new order.']]},
   {slug:'drip',color:'#2c6fbb',title:['避開冷氣水','Mind the Drip'],line:['夏天走在街上，頭頂那一滴最難防。','Summer streets, leaky air conditioners. Stay dry.'],
-    how:['左右拖動（或按左右鍵）閃避水滴。拿到凍檸茶加 5 分，雨傘可以擋一次。','Drag, or use the arrow keys, to dodge. Iced lemon tea is worth 5 points; an umbrella blocks one hit.'],unit:['分','points'],tag:['閃避','Dodge']},
+    how:['左右拖動（或按左右鍵）閃避水滴。拿到凍檸茶加 5 分，雨傘可以擋一次。','Drag, or use the arrow keys, to dodge. Iced lemon tea is worth 5 points; an umbrella blocks one hit.'],unit:['分','points'],tag:['閃避','Dodge'],
+    tips:[['冷氣機一震就是快滴水，看上面比看水滴更快。','A unit shakes just before it drips. Watching the units is faster than watching the drops.'],
+      ['差不多一半水滴會瞄準你頭頂那一部，站著不動最危險。','Nearly half the drops aim at the unit above your head, so standing still is the riskiest move.'],
+      ['每滴落地的水 1 分；玩到 22 秒後，有時會兩滴一起來。','Every drop that hits the ground is a point. After 22 seconds, two can fall at once.']]},
   {slug:'neon',color:'#7a1fa2',title:['霓虹接線','Neon Rewire'],line:['轉一轉電線，讓整塊招牌重新亮起來。','Turn the wires until the whole sign lights up again.'],
-    how:['點一下格子，電線會轉九十度。全部接通就過關，並會加時間。','Tap a tile to turn it. Connect every wire to clear the sign and earn more time.'],unit:['塊招牌','signs'],tag:['益智','Puzzle']},
+    how:['點一下格子，電線會轉九十度。全部接通就過關，並會加時間。','Tap a tile to turn it. Connect every wire to clear the sign and earn more time.'],unit:['塊招牌','signs'],tag:['益智','Puzzle'],
+    tips:[['電由中間的 ⚡ 出發，先接好中間，再向外推。','Power starts at the ⚡ in the middle. Fix the centre first and work outwards.'],
+      ['開局有 40 秒。每亮一塊招牌會加時間，招牌越大加得越多。','You start with 40 seconds. Each finished sign adds time, and bigger signs add more.'],
+      ['招牌由 3×3 開始，最大去到 7×7。用鍵盤可以按方向鍵選格、空白鍵轉動。','Signs grow from 3×3 up to 7×7. On a keyboard, use the arrow keys to move and Space to turn.']]},
   {slug:'colour',color:'#d9480f',title:['三秒記色','Colour Memory'],line:['看三秒，然後憑記憶把顏色調出來。','Look for three seconds, then mix it from memory.'],
-    how:['記住出現的顏色，再用色板和色條調出來。一共五題，每題最高 100 分。','Remember the colour, then mix it with the pad and the hue bar. Five rounds, up to 100 points each.'],unit:['分（滿分 500）','out of 500'],tag:['眼力','Eye']},
+    how:['記住出現的顏色，再用色板和色條調出來。一共五題，每題最高 100 分。','Remember the colour, then mix it with the pad and the hue bar. Five rounds, up to 100 points each.'],unit:['分（滿分 500）','out of 500'],tag:['眼力','Eye'],
+    tips:[['先用色條定好是哪一種顏色，再在色板調深淺和鮮豔度。','Pick the hue on the bar first, then set brightness and saturation on the pad.'],
+      ['分數按眼睛看到的差別計算，不是按數字差多少。','Scores follow how different the colours look to the eye, not how far apart the numbers are.'],
+      ['單題 95 分以上才算「神眼」。','Only 95 or more in a round earns “Eagle eye”.']]},
   {slug:'doors',color:'#b3261e',title:['車門即將關上','Doors Closing'],line:['嘟嘟嘟——這班車，趕得上嗎？','Beep beep beep. Can you make this train?'],
-    how:['車門開夠闊時點一下衝進去。越極限越高分，撞到門就完了。','Tap to dash in while the doors are wide enough. Tighter gaps score more. Hit the door and it is over.'],unit:['分','points'],tag:['膽量','Nerve']}
+    how:['車門開夠闊時點一下衝進去。越極限越高分，撞到門就完了。','Tap to dash in while the doors are wide enough. Tighter gaps score more. Hit the door and it is over.'],unit:['分','points'],tag:['膽量','Nerve'],
+    tips:[['跑到車門要一點時間，要比你想的早一點出發。','The dash takes a moment, so go slightly earlier than feels right.'],
+      ['門縫越窄分數越高：寬鬆 1 分，緊一點 2 分，剛好擠得過 3 分。','Tighter gaps pay more: 1 point for an easy one, 2 for a close one, 3 for a squeeze.'],
+      ['車門開關五次還不上車，列車就開走。第七班車起，車門會忽快忽慢。','Wait through five door cycles and the train leaves. From the seventh train on, the doors change pace.']]}
 ];if(typeof module!=='undefined')module.exports=root.AIMadeGames})(typeof window!=='undefined'?window:globalThis);

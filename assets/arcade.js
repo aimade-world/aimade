@@ -8,13 +8,13 @@ window.AIMadeArcade=(()=>{
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const games=()=>(Array.isArray(window.AIMadeGames)?window.AIMadeGames:[]).filter(g=>/^[a-z0-9-]+$/.test(g?.slug||''));
   const best=slug=>{try{return Math.max(0,Number(JSON.parse(localStorage.getItem('aimade_best_v1:'+slug)))||0)}catch{return 0}};
-  const number=n=>Math.max(0,Math.floor(Number(n)||0)),fmt=n=>number(n).toLocaleString('en');
+  const number=n=>Math.max(0,Math.floor(Number(n)||0)),fmt=n=>number(n).toLocaleString('en'),at=i=>(i?'/en':'')+'/play/';
   let shared=[],totals=null,asked=0,last=[false,'zh'],shell='';
 
   // The street. Each character is a link to its game; motion is CSS only and stops for reduced motion.
   function scene(i){
     const R=(x,y,w,h,r,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}"${r?` rx="${r}"`:''} fill="${f}"/>`,C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,N=(n,f)=>Array.from({length:n},(_,k)=>f(k)).join('');
-    const link=(slug,body)=>{const g=games().find(x=>x.slug===slug);return g?`<a href="/play/${slug}/" aria-label="${esc(g.title[i])}">${body}</a>`:body};
+    const link=(slug,body)=>{const g=games().find(x=>x.slug===slug);return g?`<a href="${at(i)}${slug}/" aria-label="${esc(g.title[i])}">${body}</a>`:body};
     const block=(x,w,h,f,lit)=>R(x,520-h,w,h,0,f)+N(Math.floor(h/46),r=>N(Math.floor((w-14)/30),c=>(r*7+c*5+x)%4===lit?R(x+12+c*30,534-h+r*46,15,22,2,'#ffcf6b'):R(x+12+c*30,534-h+r*46,15,22,2,'#ffffff0d')));
     const neon=(x,y,s,c,cls,size=58)=>`<g class="neon ${cls}" stroke-linejoin="round" font-size="${size}" font-weight="900" text-anchor="middle">${[...s].map((ch,k)=>`<text x="${x}" y="${y+k*(size+8)}" fill="${c}" stroke="${c}" stroke-width="12" opacity=".22">${ch}</text><text x="${x}" y="${y+k*(size+8)}" fill="${c}">${ch}</text>`).join('')}</g>`;
     const lantern=(x,d)=>`<g class="sway" style="transform-origin:${x}px 330px;animation-delay:${d}s"><path d="M${x} 330v14" stroke="#5b1410" stroke-width="3"/><ellipse cx="${x}" cy="364" rx="17" ry="21" fill="#ff4a2e"/><ellipse cx="${x}" cy="364" rx="8" ry="21" fill="#ff8a5c"/>${R(x-8,341,16,5,2,'#ffd23f')}${R(x-8,382,16,5,2,'#ffd23f')}</g>`;
@@ -37,11 +37,11 @@ ${link('drip',`${N(3,k=>`<path class="drop" style="animation-delay:${-k*.7}s" d=
   const stat=(key,n,i)=>`<div${key==='online'?' class="live"':''}><b>${fmt(n)}</b><span>${esc(words[key][i])}</span></div>`;
   // Real counts from the backend only. A number that is missing or zero is left out.
   const stats=i=>['online','today','visitors','plays'].filter(k=>number(totals?.[k])).map(k=>stat(k,totals[k],i)).join('');
-  const own=i=>games().map((g,n)=>{const b=best(g.slug),live=totals?.games?.[g.slug]||{},p=number(live.plays),on=number(live.online);return `<a class="play-card" href="/play/${g.slug}/"><span class="play-cover"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630"${n>2?' loading="lazy"':''}>${on?`<span class="on">${esc(words.here[i]).replace('{n}',fmt(on))}</span>`:''}</span><strong>${esc(g.title[i])}</strong><span class="play-line">${esc(g.line[i])}</span><span class="play-meta"><span>${esc(g.tag[i])}</span>${p?`<span>${esc(words.times[i]).replace('{n}',fmt(p))}</span>`:''}${b?`<span>${esc(words.best[i])} ${fmt(b)}</span>`:''}</span></a>`});
+  const own=i=>games().map((g,n)=>{const b=best(g.slug),live=totals?.games?.[g.slug]||{},p=number(live.plays),on=number(live.online);return `<a class="play-card" href="${at(i)}${g.slug}/"><span class="play-cover"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630"${n>2?' loading="lazy"':''}>${on?`<span class="on">${esc(words.here[i]).replace('{n}',fmt(on))}</span>`:''}</span><strong>${esc(g.title[i])}</strong><span class="play-line">${esc(g.line[i])}</span><span class="play-meta"><span>${esc(g.tag[i])}</span>${p?`<span>${esc(words.times[i]).replace('{n}',fmt(p))}</span>`:''}${b?`<span>${esc(words.best[i])} ${fmt(b)}</span>`:''}</span></a>`});
   // Creators' games take turns with the built-in ones, so neither group is buried under the other.
   function wall(i){const a=own(i),b=shared.map(x=>x.html),out=[];for(let n=0;n<Math.max(a.length,b.length);n++)out.push(a[n]||'',b[n]||'');return out.join('')}
   const count=i=>i?`${games().length+shared.length} games`:`${games().length+shared.length} 款`;
-  const ranks=i=>games().map(g=>{const t=totals?.tops?.[g.slug];return `<li><a href="/play/${g.slug}/"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>${t?esc(t.name):esc(words.open[i])}</strong><small>${esc(g.title[i])}</small></span>${t?`<b>${fmt(t.score)}</b>`:''}</a></li>`}).join('');
+  const ranks=i=>games().map(g=>{const t=totals?.tops?.[g.slug];return `<li><a href="${at(i)}${g.slug}/"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span><strong>${t?esc(t.name):esc(words.open[i])}</strong><small>${esc(g.title[i])}</small></span>${t?`<b>${fmt(t.score)}</b>`:''}</a></li>`}).join('');
   function html(i){
     if(!games().length)return '';const t=k=>esc(words[k][i]);
     return `<section class="street">${scene(i)}<div class="street-copy"><h1>${t('title')}</h1><p>${t('sub')}</p><div class="actions"><button class="btn primary big" type="button" data-arcade="random">${t('random')}</button><button class="btn big" type="button" data-arcade="games">${t('see')}</button></div></div></section><div class="stats" id="arcadeStats">${stats(i)}</div><section id="games"><h2>${t('games')} <small id="arcadeCount">${count(i)}</small></h2><div class="wall" id="arcadeWall">${wall(i)}</div></section><section id="ranks" class="ranks"><h2>${t('ranks')}</h2><p>${t('ranksSub')}</p><ol id="arcadeRanks">${ranks(i)}</ol></section>`;
@@ -49,8 +49,10 @@ ${link('drip',`${N(3,k=>`<path class="drop" style="animation-delay:${-k*.7}s" d=
   // Fresh numbers replace only their own parts, so the street keeps moving.
   function paint(i){for(const [id,part] of [['arcadeStats',stats],['arcadeCount',count],['arcadeWall',wall],['arcadeRanks',ranks]]){const el=document.getElementById(id),out=part(i);if(el&&el.innerHTML!==out)el.innerHTML=out}}
   async function refresh(force){if(!window.AIMadeBoard||!force&&Date.now()-asked<55000)return;asked=Date.now();const d=await window.AIMadeBoard.totals();if(d&&typeof d==='object'){totals=d;if(last[0])paint(last[1]==='en'?1:0)}}
-  function render(show,lang){last=[show,lang];const box=document.getElementById('arcade');if(!box)return;const i=lang==='en'?1:0,key=show?String(i):'';if(show)refresh();if(shell!==key){shell=key;box.innerHTML=show?html(i):''}else if(show)paint(i);box.hidden=!show||!games().length}
-  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-arcade]');if(!b)return;if(b.dataset.arcade==='games'){document.getElementById('games')?.scrollIntoView({block:'start',behavior:'smooth'});return}const list=[...games().map(g=>'/play/'+g.slug+'/'),...shared.map(x=>'#work/'+x.id)];if(list.length)location.href=list[Math.floor(Math.random()*list.length)]});
+  // The footer's game links are plain HTML for crawlers; here they follow the chosen language.
+  const foot=i=>(document.querySelectorAll?.('.footer-games a[data-game]')||[]).forEach(a=>{const g=games().find(x=>x.slug===a.dataset.game);if(g){a.textContent=g.title[i];a.href=at(i)+g.slug+'/'}});
+  function render(show,lang){last=[show,lang];foot(lang==='en'?1:0);const box=document.getElementById('arcade');if(!box)return;const i=lang==='en'?1:0,key=show?String(i):'';if(show)refresh();if(shell!==key){shell=key;box.innerHTML=show?html(i):''}else if(show)paint(i);box.hidden=!show||!games().length}
+  document.addEventListener('click',e=>{const b=e.target.closest?.('[data-arcade]');if(!b)return;if(b.dataset.arcade==='games'){document.getElementById('games')?.scrollIntoView({block:'start',behavior:'smooth'});return}const list=[...games().map(g=>at(last[1]==='en'?1:0)+g.slug+'/'),...shared.map(x=>'#work/'+x.id)];if(list.length)location.href=list[Math.floor(Math.random()*list.length)]});
   // A creator's cover that fails to load leaves the type colour and icon.
   document.addEventListener('error',e=>{if(e.target.matches?.('.play-card .cover img'))e.target.remove()},true);
   // app.js supplies public works of the game type as {id, html}, already escaped.

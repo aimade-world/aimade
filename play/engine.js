@@ -5,7 +5,14 @@
 const W=400,H=640,$=id=>document.getElementById(id);
 const games=window.AIMadeGames,slug=document.body.dataset.game,info=games.find(g=>g.slug===slug);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const en=store.get('aimade_lang')==='en'?1:0,T=(zh,e)=>en?e:zh,tx=p=>p[en],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The page's own language decides the text (play/ is Chinese, en/play/ is English). A saved choice for the
+// other language moves to that page's twin; opening an English page first makes English the saved choice.
+const en=document.documentElement.lang==='en'?1:0,base=i=>(i?'/en':'')+'/play/',pref=store.get('aimade_lang');
+if(pref===(en?'zh':'en')){window.Play=()=>{};location.replace(base(1-en)+slug+'/'+location.search);return}
+if(en&&pref!=='en')store.set('aimade_lang','en');
+const T=(zh,e)=>en?e:zh,tx=p=>p[en],calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// A challenge link carries a friend's score as ?c=. Only a plain number from 1 to 99999 is accepted.
+const dare=(()=>{const c=new URLSearchParams(location.search).get('c')||'';return /^[1-9]\d{0,4}$/.test(c)?Number(c):0})();
 const BEST='aimade_best_v1:'+slug,readBest=()=>Math.max(0,Number(store.get(BEST))||0);
 const canvas=$('game'),g=canvas.getContext('2d'),panel=$('panel');
 let bleed=0,round=null,def=null,state='ready',score=0,shake=0,bits=[],notes=[],last=0,muted=store.get('aimade_mute')===true,audio=null,overAt=0,scale=1;
@@ -40,16 +47,17 @@ const button=(label,cls,fn)=>{const b=document.createElement('button');b.type='b
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 function showReady(){
   document.body.dataset.state='ready';const best=readBest(),card=el('div','card');
-  card.append(el('h2','',tx(info.title)),el('p','',tx(info.how)));if(best)card.append(el('p','best',`${T('你的最佳','Your best')} ${best} ${tx(info.unit)}`));
+  card.append(el('h2','',tx(info.title)),el('p','',tx(info.how)));if(dare)card.append(el('p','dare',T(`朋友拿到 ${dare} ${info.unit[0]}，贏過他！`,`A friend scored ${dare} ${info.unit[1]}. Beat it!`)));if(best)card.append(el('p','best',`${T('你的最佳','Your best')} ${best} ${tx(info.unit)}`));
   const go=button(T('開始玩','Play'),'go',start);card.append(go);panel.replaceChildren(card);panel.hidden=false;go.focus({preventScroll:true});
 }
 function showOver(){
   document.body.dataset.state='over';const old=readBest(),record=score>old;if(record)store.set(BEST,score);
   const card=el('div','card');card.append(el('p','kicker',record?T('新紀錄！','New record!'):tx(info.title)),el('p','big',score),el('p','unit',tx(info.unit)),el('p','best',record?(old?`${T('上次最佳','Previous best')} ${old}`:T('第一個紀錄，記下了。','First score saved.')):`${T('你的最佳','Your best')} ${old}`));
-  const again=button(T('再玩一次','Play again'),'go',start),share=button(T('分享成績','Share score'),'alt',shareScore),row=el('div','row');row.append(again,share);
+  if(dare)card.append(el('p','dare',score>dare?T(`你贏了朋友的 ${dare}！`,`You beat your friend’s ${dare}!`):score===dare?T(`和朋友打和，都是 ${dare}。`,`Level with your friend on ${dare}.`):T(`朋友是 ${dare}，還差 ${dare-score}。`,`Your friend has ${dare}. ${dare-score} to go.`)));
+  const again=button(T('再玩一次','Play again'),'go',start),share=button(score>0?T('挑戰朋友','Challenge a friend'):T('分享遊戲','Share this game'),'alt',shareScore),row=el('div','row');row.append(again,share);
   const rank=el('div','rank');if(score>0&&api_.live)joinBoard(rank,score,round);
   const next=el('div','next');next.append(el('p','',T('換一款玩','Try another')));const list=el('div','next-list');
-  games.filter(x=>x.slug!==slug).sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{const a=el('a');a.href='/play/'+x.slug+'/';const i=el('img');i.src='/play/'+x.slug+'/cover.jpg';i.alt='';i.width=120;i.height=63;a.append(i,el('span','',tx(x.title)));list.append(a)});
+  games.filter(x=>x.slug!==slug).sort(()=>Math.random()-.5).slice(0,3).forEach(x=>{const a=el('a');a.href=base(en)+x.slug+'/';const i=el('img');i.src='/play/'+x.slug+'/cover.jpg';i.alt='';i.width=120;i.height=63;a.append(i,el('span','',tx(x.title)));list.append(a)});
   next.append(list);card.append(rank,row,next);panel.replaceChildren(card);panel.hidden=false;again.focus({preventScroll:true});if(record)[0,.1,.2].forEach((d,i)=>tone(523*[1,1.26,1.5][i],.2,'triangle',.14,0,d));
 }
 // First time: ask for a name. After that the same name is used and the row updates by itself.
@@ -82,7 +90,8 @@ function drawBoard(){
 }
 async function showBoard(){const d=await api_.board(slug);if(d){boardData=d;drawBoard()}}
 async function shareScore(e){
-  const url='https://aimade.world/play/'+slug+'/',text=T(`我在《${info.title[0]}》拿到 ${score} ${info.unit[0]}，換你試試！`,`I scored ${score} ${info.unit[1]} in ${info.title[1]}. Your turn!`),b=e.currentTarget;
+  // The link carries the score, so whoever opens it sees what there is to beat.
+  const url='https://aimade.world'+base(en)+slug+'/'+(score>0?'?c='+score:''),text=score>0?T(`我在《${info.title[0]}》拿到 ${score} ${info.unit[0]}，你贏得了我嗎？`,`I scored ${score} ${info.unit[1]} in ${info.title[1]}. Can you beat me?`):T(`《${info.title[0]}》：${info.line[0]}`,`${info.title[1]}: ${info.line[1]}`),b=e.currentTarget;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text,url});return}catch(err){if(err.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text+' '+url);b.textContent=T('已複製，去貼上吧','Copied. Paste it anywhere')}catch{b.textContent=T('未能複製，請複製網址','Copy failed. Copy the address instead')}
 }
@@ -110,6 +119,6 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{api.keys[e.key]=false});addEventListener('blur',()=>{api.keys={};held=false});
 function paintMute(){$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',T('靜音','Mute'));$('mute').dataset.off=muted}
 $('mute').addEventListener('click',()=>{muted=!muted;store.set('aimade_mute',muted);paintMute();wake()});
-if(en){document.documentElement.lang='en';document.title=info.title[1]+' · AIMade';$('aboutTitle').textContent=info.title[1];$('aboutLine').textContent=info.line[1];$('aboutHow').textContent=info.how[1];$('howLabel').textContent='How to play';$('moreLabel').textContent='More games';$('homeLabel').textContent='More games';$('madeNote').textContent='Made by AIMade with AI. Your score is sent only if you join the board.';document.querySelectorAll('[data-more]').forEach(n=>{n.textContent=tx(games.find(x=>x.slug===n.dataset.more).title)})}
+$('langLink')?.addEventListener('click',()=>store.set('aimade_lang',en?'zh':'en'));
 window.Play=make=>{def=make(api);def.reset();paintMute();fit();new ResizeObserver(fit).observe($('stage'));showReady();showBoard();api_.visit(slug);api_.stay(slug);requestAnimationFrame(frame);window.PlayState={get state(){return state},get score(){return score},def,start}};
 })();
