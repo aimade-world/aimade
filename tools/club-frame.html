@@ -1,0 +1,36 @@
+<main>
+  <aside>
+    <div class="stub">
+      <div class="ruler"><a href="__PREFIX__/play/club/">AIMade　·　14 款遊戲</a></div>
+      <h1>街坊<span>機舖</span></h1>
+      <div class="games" id="games"></div>
+      <div class="fine"><span>本機最佳</span><strong id="pb">0 架</strong></div>
+      <div id="sideText"></div>
+      <div class="row deskBtns">
+        <button data-act="share" class="red">挑戰朋友</button>
+        <button data-act="help" class="ivory" aria-label="遊戲玩法">玩法</button>
+      </div>
+    </div>
+  </aside>
+  <section id="station">
+    <div id="mobileTop">
+      <button data-act="games" class="brand">街坊<span>機舖</span><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button>
+      <button data-act="help" class="icon" aria-label="點樣玩" title="玩法" data-i="help"></button>
+      <button class="red" data-act="share">挑戰朋友</button>
+    </div>
+    <div class="machine">
+      <div id="screen"><canvas id="screenCanvas" width="800" height="1200" tabindex="0"></canvas></div>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div id="actions">
+      <button data-act="games" title="揀遊戲" data-i="games">遊戲</button>
+      <button data-act="daily" title="每日挑戰" data-i="daily">每日</button>
+      <button data-act="rank" title="本週排行榜" data-i="rank">排行</button>
+      <button data-act="skin" title="造型" data-i="skin">造型</button>
+      <button data-act="custom" title="自訂挑戰" data-i="custom">出題</button>
+      <button id="sound" data-act="sound" title="音效" data-i="sound">音效</button>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="cap"><div id="modal"></div></dialog>
+<div id="toast" role="status"></div>

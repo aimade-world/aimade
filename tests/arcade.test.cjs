@@ -13,7 +13,7 @@ function board(origin,reply){const calls=[],store=new Map(),ctx=vm.createContext
 test('Previews read the board but never count visits or rounds',async()=>{const {api,calls}=board('http://localhost:4173');await api.visit('home');await api.start('tram');await api.board('tram');assert.deepEqual(calls.map(c=>c[0]),['arcade_board'])});
 test('Browser calls match the database function signatures',async()=>{const {api,calls}=board('https://aimade.world'),sql=read('supabase/migrations/20261224_arcade_scores_and_traffic.sql')+read('supabase/migrations/20261225_arcade_live_numbers.sql');await api.visit('home');await api.start('tram');await api.submit('r','阿樂',3);await api.submit('r','阿樂',4);await api.board('tram');await api.totals();assert.equal(calls[2][1].p_player,calls[3][1].p_player);for(const [fn,body] of calls){const args=sql.match(new RegExp(`create function public\\.${fn}\\(([^)]*)\\)`))[1].match(/p_\w+/g)||[];assert.deepEqual(Object.keys(body).sort(),args.sort(),fn)}});
 test('A missing backend stays quiet, and only known reasons reach the player',async()=>{const down=board('https://aimade.world',{status:404,body:'{"message":"secret detail"}'}).api;assert.equal(await down.totals(),null);await assert.rejects(down.submit('r','x',1),/^Error: arcade_offline$/);await assert.rejects(board('https://aimade.world',{status:400,body:'{"message":"arcade_name"}'}).api.submit('r','x',1),/arcade_name/)});
-test('Every game has a server-side score limit',()=>{const sql=read('supabase/migrations/20261224_arcade_scores_and_traffic.sql')+read('supabase/migrations/20261228_arcade_more_games.sql');for(const g of games)assert(sql.includes(`('${g.slug}',`),g.slug)});
+test('Every game has a server-side score limit',()=>{const sql=read('supabase/migrations/20261224_arcade_scores_and_traffic.sql')+read('supabase/migrations/20261228_arcade_more_games.sql')+read('supabase/migrations/20261228_arcade_club.sql');for(const g of games)assert(sql.includes(`('${g.slug}',`),g.slug)});
 test('Counts are real or absent, and leader names are escaped',async()=>{const els={},data={plays:1234,visitors:0,online:2,games:{tram:{plays:7,online:1}},tops:{tram:{name:'<i>x',score:9}}},ctx=vm.createContext({window:{AIMadeGames:games,AIMadeBoard:{visit(){},totals:async()=>data}},document:{getElementById:id=>els[id]??={hidden:true,innerHTML:''},addEventListener(){}},localStorage:{getItem:()=>null},location:{}});vm.runInContext(read('assets/arcade.js'),ctx);ctx.window.AIMadeArcade.render(true,'zh');assert(els.arcade.innerHTML.includes('id="arcadeStats"></div>'),'no numbers before the backend answers');await new Promise(r=>setImmediate(r));assert(els.arcadeStats.innerHTML.includes('<b>1,234</b>'));assert(!els.arcadeStats.innerHTML.includes('累計到訪'));assert(els.arcadeStats.innerHTML.includes('人在線'));assert(els.arcadeWall.innerHTML.includes('7 次遊玩')&&els.arcadeWall.innerHTML.includes('1 人在玩'));assert(!els.arcadeWall.innerHTML.includes('0 次遊玩'));assert(els.arcadeRanks.innerHTML.includes('&lt;i&gt;x'))});
 test('Shared games join the wall, the count and the random pick',()=>{const els={},on={},loc={},ctx=vm.createContext({window:{AIMadeGames:games},document:{getElementById:id=>els[id]??={hidden:true,innerHTML:''},addEventListener:(k,f)=>(on[k]??=[]).push(f)},localStorage:{getItem:()=>null},location:loc,Math:Object.assign(Object.create(Math),{random:()=>.999,floor:Math.floor,max:Math.max})});vm.runInContext(read('assets/arcade.js'),ctx);const api=ctx.window.AIMadeArcade,id='3517bbf5-6468-4e23-8eaa-aa02e228c7b4';api.render(true,'zh');api.share([{id,html:'<a class="play-card">SHARED</a>'},{id:'bad"',html:'EVIL'}]);const wall=els.arcadeWall.innerHTML;assert.equal(wall.match(/class="play-card"/g).length,games.length+1);assert(wall.indexOf('SHARED')<wall.indexOf(`/play/${games[1].slug}/`),'not buried after the built-in games');assert(!wall.includes('EVIL'));assert(els.arcadeCount.innerHTML.startsWith(String(games.length+1)));on.click[0]({target:{closest:()=>({dataset:{arcade:'random'}})}});assert.equal(loc.href,'#work/'+id)});
 test('Only public game works are requested for the wall, and their text is escaped',()=>{const src=read('assets/app.js'),fn=src.slice(src.indexOf('async function loadSharedGames'),src.indexOf('async function loadFeatured'));for(const s of [".eq('category','game')",".eq('archived',false)",".eq('moderation_status','clear')",'isPublicFeatured(w)','esc(w.title','esc(w.description','esc(w.owner_name'])assert(fn.includes(s),s)});
@@ -49,4 +49,22 @@ function simulate(slug,en,seconds=75){
   for(const k of used)assert(new RegExp('\\b'+k+'\\b').test(block),slug+' uses P.'+k+', which engine.js does not have');
   return {rounds,best:Math.max(best,score)};
 }
-test('Every game survives simulated random play in both languages',()=>{for(const g of games)for(const en of [0,1]){const r=simulate(g.slug,en);assert(r.rounds>=0&&Number.isInteger(r.best),g.slug)}});
+test('Every game survives simulated random play in both languages',()=>{for(const g of games)for(const en of [0,1]){const r=g.club?require('./club-simulation.cjs')(g,en):simulate(g.slug,en);assert(r.rounds>=0&&Number.isInteger(r.best),g.slug)}});
+
+test('Street arcade games use AIMade assets and direct, distinct links',()=>{
+ const entries=games.filter(g=>g.club);assert.equal(entries.length,14);
+ assert.equal(new Set(games.map(g=>g.slug)).size,games.length);
+ assert.equal(new Set(entries.map(g=>g.club)).size,entries.length);
+ for(const base of ['/play/','/en/play/']){
+   const menu=read(base.slice(1)+'club/index.html');
+   for(const g of entries){
+     const page=read(base.slice(1)+g.slug+'/index.html');
+     assert(menu.includes(base+g.slug+'/'),g.slug);
+     assert(page.includes('data-club="'+g.club+'"'));
+     assert(!page.includes('chatgpt.site'));
+     assert(!page.includes('fonts.googleapis.com'));
+     for(const [,asset] of page.matchAll(/<script defer src="(\/play\/[^?]+)\?/g))
+       assert(fs.existsSync(path.join(root,asset)),asset);
+   }
+ }
+});

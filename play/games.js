@@ -7,6 +7,160 @@
     tips:[['疊得越高，車廂來回得越快；先看準節奏再點。','The higher you go, the faster each deck swings. Watch the rhythm before you tap.'],
       ['切走的部分不會回來，只有連續三次完美對準才能把闊度贏回一點。','A sliced-off edge is gone for good. Only three perfect drops in a row win some width back.'],
       ['疊到 14 層天色轉黃昏，28 層入黑，42 層以上滿天星。','The sky turns to sunset at 14 decks, dusk at 28 and a full night sky past 42.']]},
+  {
+    "slug": "bus", "club": "bus", "title": ["趕巴士！", "Catch That Bus!"], "color": "#bd3826",
+    "line": ["架巴士就嚟開！你對手指跑得幾快？", "The bus is pulling away. How fast can your fingers run?"],
+    "how": ["撳畫面任何位置，一下跑一步。第一下開始計時，夠鐘前跑足指定步數就上到車。", "Tap anywhere to run, one step per tap. Your first tap starts the clock. Hit the step target before the bus leaves."],
+    "tag": ["手速", "Speed"], "unit": ["架", "buses"],
+    "tips": [
+      ["頭兩架都畀你 10 秒。第一架要跑 20 步，第二架要跑 40 步。", "You get 10 seconds for each of the first two buses. The first takes 20 taps and the second takes 40."],
+      ["上車後，撳右邊「繼續」追下一架，或者撳左邊「結算分享」睇成績。", "After boarding, choose the yellow button on the right to keep running or the green button on the left to see your score."],
+      ["追唔切下一架，之前趕到嘅巴士照計。", "If you miss a bus, every bus you caught still counts."]
+    ]
+  },
+  {
+    "slug": "fishshot", "club": "fish", "title": ["魚蛋加餸戰", "Fishball Bank Shot"], "color": "#b75018",
+    "line": ["燒賣擋住正路，試吓借枱邊彈粒魚蛋入碗。", "Siu mai in the way? Bounce your fishball off the side of the table."],
+    "how": ["向斜後拉，睇住綠色虛線瞄準，放手射魚蛋入碗。拉得越長，彈得越大力。", "Drag diagonally back to aim, then release to shoot the fishball into the bowl. A longer pull gives it more power."],
+    "tag": ["瞄準", "Aim"], "unit": ["分", "points"],
+    "tips": [
+      ["綠點只會畫出頭一段路線。第一球可以試吓向左下角拉大約 45 度。", "The green dots show only the start of the shot. Try pulling down and left at about 45 degrees on the opening board."],
+      ["燒賣都會彈走魚蛋。射唔入，保留原本力度，改少少角度再試。", "The dumplings bounce the ball too. If you miss, keep the pull length steady and change the angle a little."],
+      ["一嘢入碗有 100 分，每多試一次少 1 分，最低有 1 分。每粒額外燒賣再加 100 分。", "A first-try shot earns 100 points. Each extra try costs one point down to a minimum of one. Each extra dumpling adds 100 points."]
+    ]
+  },
+  {
+    "slug": "cafe", "club": "cafe", "title": ["茶記得我一個", "Café for One"], "color": "#11685c",
+    "line": ["一個伙記頂五更，最怕撞瀉杯茶嗰個係自己。", "Five shifts, one waiter. Watch out for your past selves."],
+    "how": ["撳「開工喇！」，再撳星星枱送餐，送完返中間攞下一碟。亦可以一路拖住伙記行。", "Tap the red button to start. Tap the starred table to serve, then the centre to pick up another dish. You can also drag to steer."],
+    "tag": ["走位", "Routes"], "unit": ["碟", "dishes"],
+    "tips": [
+      ["每更 10 秒，一共五更。每次開新一更，之前嘅你都會照原路再送一次餐，送到嘅碟數照計。", "There are five 10-second shifts. Each earlier version of you repeats its route and earns points for the dishes it serves."],
+      ["頭一更送得快，之後四更都受惠。盡量行短路，留返位畀自己避開分身。", "A quick first shift pays off four more times. Keep your routes short and leave room to dodge."],
+      ["捧住餐撞到行緊嘅分身，返中間攞過就可以繼續。", "If a moving double knocks a dish out of your hands, head back to the centre for a replacement."]
+    ]
+  },
+  {
+    "slug": "van", "club": "van", "title": ["有落呀！", "Next Stop, Please!"], "color": "#bf342b",
+    "line": ["叫早咗要行路，叫遲咗就過站。你幾時嗌停？", "Call too early and you walk. Call too late and you miss your stop."],
+    "how": ["撳「撳掣上車」。見到「依家撳實」就撳住紅掣，聲量入綠格嗰刻放手，等司機煞車。", "Take the red button on the left to board. When 依家撳實 appears, hold the red button. Release as the meter enters the green zone."],
+    "tag": ["時機", "Timing"], "unit": ["站", "stops"],
+    "tips": [
+      ["「放手！」即係聲量啱喇。太細聲司機聽唔到，太大聲又會嚇親佢。", "放手！ means release now. Too quiet and the driver misses your call. Too loud and you startle the driver."],
+      ["小巴要行多一段先停得定。等到個站喺正面前先叫，就可能太遲。", "The minibus needs room to brake. Waiting until you reach the stop can mean sailing past it."],
+      ["每次停啱位計一站，失手一次就完場。", "Each successful stop counts as one. A single missed stop ends the ride."]
+    ]
+  },
+  {
+    "slug": "tower", "club": "tower", "title": ["菠蘿包疊疊樂", "Pineapple Bun Tower"], "color": "#ac511e",
+    "line": ["啱啱出爐嘅菠蘿包，夠唔夠穩陣疊到 20 個？", "Can you balance 20 fresh pineapple buns on one plate?"],
+    "how": ["睇住上面個包左右擺，對準下面個包就撳一下放低。第一個要對準隻碟。", "Watch the bun swing and tap anywhere to drop it. Aim for the plate first, then the centre of the bun on top."],
+    "tag": ["平衡", "Balance"], "unit": ["個", "buns"],
+    "tips": [
+      ["白色虛線幫你睇落點。個包落緊嗰陣仲會向前飄少少。", "Use the dotted line to judge the landing. The bun keeps drifting a little as it falls."],
+      ["連續幾個偏埋同一邊會越疊越斜。見到「正中」即係對得準。", "Several off-centre drops on the same side can tip the stack. 正中 means you landed squarely."],
+      ["每跌一個扣一粒心，接穩咗嘅包照計。跌三次就收工。", "A fallen bun costs a heart. The buns already standing still count. Three drops off the stack end the game."]
+    ]
+  },
+  {
+    "slug": "tea", "club": "tea", "title": ["奶茶七分滿", "Milk Tea Rush"], "color": "#9b4b22",
+    "line": ["第一杯斟七分滿，第二杯又要幾多？", "The first glass needs 70%. Check the next order before you pour."],
+    "how": ["撳住畫面斟奶茶，放手停。等奶茶同奶泡落晒杯，茶面喺綠色範圍內就計一杯。", "Hold anywhere to pour and release to stop. The glass counts if the tea and foam settle inside the green band."],
+    "tag": ["準繩", "Precision"], "unit": ["杯", "glasses"],
+    "tips": [
+      ["右邊係目標，左邊係而家嘅份量。放手嗰陣仲有奶茶喺半空，記得預早停。", "The right label is the target. The left shows the current level. Stop early to allow for the tea still in mid-air."],
+      ["「斟少咗」即係未夠，「斟多咗」即係過咗。越斟越快，綠色範圍亦會收窄。", "斟少咗 means too little and 斟多咗 means too much. The stream speeds up and the green band narrows as you progress."],
+      ["斟啱 12 杯就贏，失手三次就收檔。", "Serve 12 good glasses to win. Three misses close the tea stall."]
+    ]
+  },
+  {
+    "slug": "baskets", "club": "dimsum", "title": ["點心記憶王", "Dim Sum Shuffle"], "color": "#b12d26",
+    "line": ["冚蓋、換位，仲認唔認得邊籠係你叫嘅點心？", "The lids go on and the baskets swap places. Can you follow your order?"],
+    "how": ["撳一下開始。對住頂部幅圖，記實發光嗰籠。等蒸籠換完位，夠鐘前撳開目標嗰籠。", "Tap to start. Match the picture at the top to the glowing basket. Follow it through the shuffle, then tap it before time runs out."],
+    "tag": ["記性", "Memory"], "unit": ["籠", "baskets"],
+    "tips": [
+      ["籠蓋個號碼係位置。換位嗰陣，對眼跟住蒸籠行。", "The numbers mark positions. Keep your eyes on the moving basket as it changes places."],
+      ["由四籠加到六籠，再加到九籠。越後面換位次數越多，揀嘅時間越短。", "Four baskets grow to six and then nine. Later rounds have more swaps and less time to choose."],
+      ["揀錯或者超時都會扣一粒心。用晒三粒心前認啱 12 籠就贏。", "A wrong pick or a timeout costs a heart. Find 12 orders before you lose all three hearts."]
+    ]
+  },
+  {
+    "slug": "harbour", "club": "ferry", "title": ["渡輪泊岸", "Harbour Crossing"], "color": "#146b83",
+    "line": ["穿過紅色浮標，對準對岸嘅黃色泊位。", "Thread the ferry past the red buoys and into the yellow berth."],
+    "how": ["左右拖動手指開船。避開紅色浮標，到對岸嗰刻要將船身對準黃框。", "Drag left or right to steer. Clear the red buoys and line up with the yellow box as you reach the pier."],
+    "tag": ["操船", "Steering"], "unit": ["程", "crossings"],
+    "tips": [
+      ["渡輪轉向有少少延遲。過咗眼前嘅浮標，就望定下一個空位。", "The ferry takes a moment to turn. As you clear one row of buoys, look for the next gap."],
+      ["「順利泊岸」代表完成一程。下一程會自動開船，航速更快，泊位亦會收窄。", "順利泊岸 means you docked safely. The next trip starts automatically, with a faster boat and a tighter berth."],
+      ["撞浮標或者泊錯位都會即刻完場。", "Hitting a buoy or missing the berth ends the run."]
+    ]
+  },
+  {
+    "slug": "rewire", "club": "neon", "title": ["霓虹急修", "Neon Rescue"], "color": "#613698",
+    "line": ["街坊等緊開舖，快啲由左至右駁通電線！", "The shop is about to open. Get the neon sign glowing in time."],
+    "how": ["撳一下格仔，電線就順時針轉四分一圈。倒數完之前，由左邊閃電駁到右邊箭嘴就過關。", "Tap a tile to rotate its wire 90 degrees clockwise. Connect the lightning bolt on the left to the arrow on the right before time runs out."],
+    "tag": ["解謎", "Puzzle"], "unit": ["盞", "signs"],
+    "tips": [
+      ["由亮起嘅電線尾開始試。只要有一條路駁到出口，其他格仔可以唔理。", "Start at the end of the lit wire. One continuous path to the exit is enough, so leave unused tiles alone."],
+      ["第一關試吓先撳正中間，再撳佢上面嗰格。亮燈後下一個招牌會自動出現。", "On the opening puzzle, tap the centre tile and then the one above it. The next sign appears automatically."],
+      ["頭三個招牌係 3×3，第四個開始變 4×4，每關時間由 16 秒逐步減到 9 秒。", "The first three signs use a 3×3 grid. From the fourth it becomes 4×4. The timer drops from 16 seconds to a minimum of nine."]
+    ]
+  },
+  {
+    "slug": "laundry", "club": "laundry", "title": ["落雨收衫", "Beat the Rain"], "color": "#196e88",
+    "line": ["天台落雨喇！快啲收衫，留返隻貓喺度。", "Rain on the roof! Rescue the laundry and leave the cats alone."],
+    "how": ["由頂層開始，撳住每件衫向下掃。趕喺嗰層倒數完之前收齊衫褲，咪拉到隻貓。", "Start on the top line. Swipe down on each garment to bring it in before that row’s timer expires. Leave the cat where it is."],
+    "tag": ["反應", "Reflex"], "unit": ["件", "items"],
+    "tips": [
+      ["每層有兩件衫同一隻貓，三層一共六件衫。收齊就會換下一棚。", "Each line holds two items and a cat. Bring in all six items across three lines to get a fresh rack."],
+      ["見到黃色箭嘴，跟住方向向下掃。淨係撳一下收唔到衫。", "Follow the yellow arrows with a short downward swipe. A tap alone leaves the washing on the line."],
+      ["拉咗隻貓，或者夠鐘仲有衫未收，都會即刻完場。", "Pulling a cat off the line or leaving a row unfinished at the deadline ends the game."]
+    ]
+  },
+  {
+    "slug": "tracks", "club": "tram", "title": ["叮叮轉軌", "Tram Switch"], "color": "#14674b",
+    "line": ["左軌定右軌？揀啱邊，街坊先上到車。", "Left track or right? Switch sides to pick up waiting passengers."],
+    "how": ["撳底部「開車喇！」，再撳畫面左邊或者右邊轉軌。揀有乘客嗰邊，避開路障。", "Tap the bottom button to set off. Tap the left or right side to switch tracks. Choose the track with passengers and avoid the barrier."],
+    "tag": ["反應", "Reflex"], "unit": ["人", "passengers"],
+    "tips": [
+      ["「左軌」同「右軌」話你知下一站啲人企喺邊。已經喺嗰邊就唔使再撳。", "左軌 means left track and 右軌 means right. If you are already on the right track for the next stop, stay there."],
+      ["每站有一至三個人，接到幾多個就計幾多個。", "Each stop has one to three people waiting. Your score counts every passenger who boards."],
+      ["站同站之間嘅時間越嚟越短，撞三次路障就收車。", "The gaps between stops get shorter. Three collisions end your shift."]
+    ]
+  },
+  {
+    "slug": "keeper", "club": "keeper", "title": ["屋邨神龍", "Courtyard Keeper"], "color": "#146047",
+    "line": ["屋邨波地鬥射十二碼，呢球你撲邊面？", "Penalty shootout on the estate pitch. Which way will you dive?"],
+    "how": ["撳「開波喇！」，睇實黃圈出喺邊。撳左、中、右揀撲救方向，亦可以向左右掃。", "Tap the bottom button to kick off. Watch for the yellow ring. Tap left, centre or right to make the save, or swipe sideways to dive."],
+    "tag": ["守門", "Goalkeeping"], "unit": ["球", "saves"],
+    "tips": [
+      ["三個掣由左至右係「左」、「中」、「右」。每球開始，門將都會企返正中間。", "The buttons read 左 for left, 中 for centre and 右 for right. The keeper starts each penalty in the middle."],
+      ["第一球向左射。之後出腳越嚟越快，見到黃圈就要郁。", "The first penalty goes left. Later kicks come faster, so react as soon as the ring appears."],
+      ["救到一球計一球，失三球就完場。", "Every save counts. Concede three goals and the shootout ends."]
+    ]
+  },
+  {
+    "slug": "pairs", "club": "mahjong", "title": ["對對碰", "Mahjong Sprint"], "color": "#196651",
+    "line": ["45 秒麻雀快局，睇吓你清到幾多枱。", "A 45-second mahjong sprint. How many tables can you clear?"],
+    "how": ["撳「開牌喇！」，記住牌面同位置。冚牌後撳兩隻相同嘅牌，配到一對就收走一對。", "Tap the bottom button to deal. Memorise the tiles while they are face up, then tap two matching tiles to remove the pair."],
+    "tag": ["記性", "Memory"], "unit": ["對", "pairs"],
+    "tips": [
+      ["見到「記住牌面！」就趁機記低幾對。第一枱有六對，每清一枱加兩對，最多十二對。", "記住牌面！ is your cue to memorise the layout. Start with six pairs. Each new table adds two more, up to twelve."],
+      ["反錯兩隻會冚返埋。記實佢哋個位，下一手可能用得着。", "Mismatched tiles turn back over. Remember both positions for your next pick."],
+      ["45 秒係幾枱共用。早啲清枱，就有多啲時間配下一枱。", "All tables share the same 45-second clock. Clear the first one quickly to leave time for the next deal."]
+    ]
+  },
+  {
+    "slug": "market", "club": "market", "title": ["街市找續王", "Market Till Sprint"], "color": "#a83427",
+    "line": ["街市開檔，畀你 40 秒，找得啱幾多單？", "The market is open. How many customers can you serve in 40 seconds?"],
+    "how": ["撳「開檔喇！」。用右邊客人畀嘅錢減左邊貨價，再撳銀仔湊夠要找嘅數。啱數就自動轉下一單。", "Tap the bottom button to open. Subtract the price on the left from the payment on the right. Tap coins to give exact change and move to the next sale."],
+    "tag": ["心算", "Mental maths"], "unit": ["單", "sales"],
+    "tips": [
+      ["第一單要找 $7，撳一個 $5 再撳一個 $2 就得。", "The first customer needs $7 back. Tap a $5 coin and a $2 coin."],
+      ["「已找」係你撳咗幾多錢。$1、$2、$5 同 $10 銀仔都可以重複用。", "已找 shows how much you have handed over. You can use any of the $1, $2, $5 and $10 coins more than once."],
+      ["找多咗會扣兩秒，同一單由零開始再找。", "Give too much and you lose two seconds. The same customer stays while you count the change again from zero."]
+    ]
+  },
   {slug:'slipper',color:'#6b4fa0',title:['打小人','Slipper Smash'],line:['拖鞋在手，見小人就打。','Slipper in hand. Smack every paper villain.'],
     how:['點一下冒出來的小人，用拖鞋打走它。金色的貴人不要打；小人跑掉或打中貴人，都會少一顆心。','Tap the paper villains as they pop up. Leave the golden ones alone. A villain that gets away, or a golden one you hit, costs a heart.'],unit:['分','points'],tag:['反應','Reflex'],
     tips:[['白色小人打一下就走；深色的要打兩下，值 2 分，15 分後才出現。','Pale villains go in one hit. Dark ones take two hits and are worth 2; they appear from 15 points.'],

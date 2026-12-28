@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob:; img-src 'self' data:; connect-src https://ulntmokjyvbxmkdejagt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#146958">
+<title>Catch That Bus! – Free Browser Game, No Download · AIMade</title>
+<meta name="description" content="The bus is pulling away. How fast can your fingers run? No download, no account. Plays on phones and computers.">
+<link rel="canonical" href="https://aimade.world/en/play/bus/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aimade.world/play/bus/">
+<link rel="alternate" hreflang="en" href="https://aimade.world/en/play/bus/">
+<link rel="alternate" hreflang="x-default" href="https://aimade.world/play/bus/">
+<meta property="og:site_name" content="AIMade">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Catch That Bus! – Play instantly">
+<meta property="og:description" content="The bus is pulling away. How fast can your fingers run?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aimade.world/en/play/bus/">
+<meta property="og:image" content="https://aimade.world/play/bus/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%230f1222'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='bold'>A</text></svg>">
+<link rel="stylesheet" href="/play/club/club.css?v=20261228c">
+<script defer src="/play/games.js?v=20261228c"></script>
+<script defer src="/play/board.js?v=20261228c"></script>
+<script defer src="/play/club/init.js?v=20261228c"></script>
+<script defer src="/play/club/record.js?v=20261228c"></script>
+<script defer src="/play/club/busart.js?v=20261228c"></script>
+<script defer src="/play/bus/game.js?v=20261228c"></script>
+<script defer src="/play/club/shell.js?v=20261228c"></script>
+</head>
+<body data-game="bus" data-club="bus">
+<div id="arcade" lang="zh-Hant"><noscript>Turn on JavaScript to play.</noscript>
+<main>
+  <aside>
+    <div class="stub">
+      <div class="ruler"><a href="/en/play/club/">AIMade　·　14 款遊戲</a></div>
+      <h1>街坊<span>機舖</span></h1>
+      <div class="games" id="games"></div>
+      <div class="fine"><span>本機最佳</span><strong id="pb">0 架</strong></div>
+      <div id="sideText"></div>
+      <div class="row deskBtns">
+        <button data-act="share" class="red">挑戰朋友</button>
+        <button data-act="help" class="ivory" aria-label="遊戲玩法">玩法</button>
+      </div>
+    </div>
+  </aside>
+  <section id="station">
+    <div id="mobileTop">
+      <button data-act="games" class="brand">街坊<span>機舖</span><svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></button>
+      <button data-act="help" class="icon" aria-label="點樣玩" title="玩法" data-i="help"></button>
+      <button class="red" data-act="share">挑戰朋友</button>
+    </div>
+    <div class="machine">
+      <div id="screen"><canvas id="screenCanvas" width="800" height="1200" tabindex="0"></canvas></div>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div id="actions">
+      <button data-act="games" title="揀遊戲" data-i="games">遊戲</button>
+      <button data-act="daily" title="每日挑戰" data-i="daily">每日</button>
+      <button data-act="rank" title="本週排行榜" data-i="rank">排行</button>
+      <button data-act="skin" title="造型" data-i="skin">造型</button>
+      <button data-act="custom" title="自訂挑戰" data-i="custom">出題</button>
+      <button id="sound" data-act="sound" title="音效" data-i="sound">音效</button>
+    </div>
+  </section>
+</main>
+<dialog id="sheet" aria-labelledby="cap"><div id="modal"></div></dialog>
+<div id="toast" role="status"></div>
+</div>
+<section class="about"><nav><a href="/en/play/club/">14 Hong Kong games</a><a href="/?lang=en#games">All AIMade games</a></nav><h1>Catch That Bus!</h1><p>The bus is pulling away. How fast can your fingers run?</p><h2>How to play</h2><p>The game controls are in Cantonese. Tap 挑戰朋友 to share a challenge or 玩法 for help.</p><p>Tap anywhere to run, one step per tap. Your first tap starts the clock. Hit the step target before the bus leaves.</p><h2>Tips</h2><ul class="tips"><li>You get 10 seconds for each of the first two buses. The first takes 20 taps and the second takes 40.</li><li>After boarding, choose the yellow button on the right to keep running or the green button on the left to see your score.</li><li>If you miss a bus, every bus you caught still counts.</li></ul><h2>Free, nothing to install</h2><p>Catch That Bus! is a free browser game from AIMade. There is nothing to download and no account to create: open it on a phone or a computer and play. In a regular round, add a nickname to join the weekly leaderboard, which starts again every Monday.</p><h2>More games</h2><ul class="more"><li><a href="/en/play/tram/"><span>Tram Stacker</span></a></li><li><a href="/en/play/fishshot/"><span>Fishball Bank Shot</span></a></li><li><a href="/en/play/cafe/"><span>Café for One</span></a></li><li><a href="/en/play/van/"><span>Next Stop, Please!</span></a></li><li><a href="/en/play/tower/"><span>Pineapple Bun Tower</span></a></li><li><a href="/en/play/tea/"><span>Milk Tea Rush</span></a></li><li><a href="/en/play/baskets/"><span>Dim Sum Shuffle</span></a></li><li><a href="/en/play/harbour/"><span>Harbour Crossing</span></a></li><li><a href="/en/play/rewire/"><span>Neon Rescue</span></a></li><li><a href="/en/play/laundry/"><span>Beat the Rain</span></a></li><li><a href="/en/play/tracks/"><span>Tram Switch</span></a></li><li><a href="/en/play/keeper/"><span>Courtyard Keeper</span></a></li><li><a href="/en/play/pairs/"><span>Mahjong Sprint</span></a></li><li><a href="/en/play/market/"><span>Market Till Sprint</span></a></li><li><a href="/en/play/slipper/"><span>Slipper Smash</span></a></li><li><a href="/en/play/fishball/"><span>Fishball Skewer</span></a></li><li><a href="/en/play/squid/"><span>Night Squid</span></a></li><li><a href="/en/play/drip/"><span>Mind the Drip</span></a></li><li><a href="/en/play/fireworks/"><span>Harbour Fireworks</span></a></li><li><a href="/en/play/neon/"><span>Neon Rewire</span></a></li><li><a href="/en/play/dragon/"><span>Dragon Chases the Pearl</span></a></li><li><a href="/en/play/colour/"><span>Colour Memory</span></a></li><li><a href="/en/play/typhoon/"><span>Typhoon No. 10</span></a></li><li><a href="/en/play/doors/"><span>Doors Closing</span></a></li><li><a href="/en/play/lion/"><span>Lion on the Poles</span></a></li><li><a href="/en/play/dimsum/"><span>Dim Sum Sorter</span></a></li><li><a href="/en/play/waffle/"><span>Egg Waffle Rush</span></a></li><li><a href="/en/play/minibus/"><span>Minibus Dash</span></a></li><li><a href="/en/play/jianzi/"><span>Keep It Up</span></a></li><li><a href="/en/play/wish/"><span>Wishing Tree</span></a></li><li><a href="/en/play/milktea/"><span>Pull the Tea</span></a></li><li><a href="/en/play/mahjong/"><span>Mahjong Pairs</span></a></li><li><a href="/en/play/change/"><span>Market Change</span></a></li><li><a href="/en/play/oddone/"><span>Odd One Out</span></a></li><li><a href="/en/play/queue/"><span>Now Serving</span></a></li><li><a href="/en/play/headcount/"><span>How Many on Board</span></a></li><li><a href="/en/play/ferry/"><span>Dock the Ferry</span></a></li></ul><p class="made">Made by AIMade with AI. Your score is sent only if you join the board. <a id="langLink" href="/play/bus/" hreflang="zh-Hant" lang="zh-Hant">中文</a></p></section>
+</body></html>

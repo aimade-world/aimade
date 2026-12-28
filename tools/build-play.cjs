@@ -2,7 +2,7 @@
 // en/share/, from tools/share-page.cjs), the links in the footer of index.html and the addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
 // V is the cache version of the game files; DAY is the date search engines are told the pages last changed.
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228b',DAY='2026-12-28',SITE='https://aimade.world';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228c',DAY='2026-12-28',SITE='https://aimade.world';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=i=>(i?'/en':'')+'/play/',addr=(g,i)=>`${SITE}${base(i)}${g.slug}/`;
 const W={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],title:['｜免費網頁小遊戲 · AIMade',' – Free Browser Game, No Download · AIMade'],free:['免下載、免登入，手機和電腦都能玩。',' No download, no account. Plays on phones and computers.'],
@@ -10,7 +10,9 @@ const W={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],title:['｜免費網頁�
   freeTitle:['免費、免下載','Free, nothing to install'],
   about:[t=>`《${t}》是 AIMade 的免費網頁小遊戲：不用下載、不用登入，用手機或電腦的瀏覽器打開就能玩。打個暱稱就可以登上每週排行榜，榜單逢星期一重新開始。`,t=>`${t} is a free browser game from AIMade. There is nothing to download and no account to create: open it on a phone or a computer and play. Add a nickname to join the weekly leaderboard, which starts again every Monday.`],
   made:['AIMade 用 AI 製作。你選擇上榜，成績才會送出。','Made by AIMade with AI. Your score is sent only if you join the board.'],other:['English','中文']};
-const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i]),o=1-i;return `<!DOCTYPE html>
+const clubPage=require('./club-page.cjs');
+const clubIndex=require('./club-index.cjs');
+const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i]),o=1-i;const normal=`<!DOCTYPE html>
 <html lang="${W.lang[i]}">
 <head>
 <meta charset="UTF-8">
@@ -50,13 +52,13 @@ const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i])
 <section class="about"><div id="board" hidden></div><h1>${title}</h1><p>${line}</p><h2>${W.how[i]}</h2><p>${esc(g.how[i])}</p><h2>${W.tips[i]}</h2><ul class="tips">${g.tips.map(t=>`<li>${esc(t[i])}</li>`).join('')}</ul><h2>${W.freeTitle[i]}</h2><p>${esc(W.about[i](g.title[i]))}</p><h2>${W.home[i]}</h2><ul class="more">${games.filter(x=>x!==g).map(x=>`<li><a href="${base(i)}${x.slug}/"><img src="/play/${x.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>${esc(x.title[i])}</span></a></li>`).join('')}</ul><p class="made">${W.made[i]} <a id="langLink" href="${base(o)}${g.slug}/" hreflang="${W.lang[o]}" lang="${W.lang[o]}">${W.other[i]}</a></p></section>
 </main>
 </body></html>
-`};
+`;return g.club?clubPage(normal,g,i,V):normal};
 const text=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\n');
 const entry=(g,i)=>`<url>\n<loc>${addr(g,i)}</loc>\n<lastmod>${DAY}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>${i?'0.7':'0.8'}</priority>\n</url>\n`;
-const map=text('sitemap.xml').replace(/<url>\n<loc>https:\/\/aimade\.world\/(?:en\/)?(?:play|share)\/[\s\S]*?<\/url>\n/g,'').replace('</urlset>',[0,1].map(i=>`<url>\n<loc>${SITE}${share.path(i)}</loc>\n<lastmod>${DAY}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>${i?'0.8':'0.9'}</priority>\n</url>\n`).join('')+[0,1].map(i=>games.map(g=>entry(g,i)).join('')).join('')+'</urlset>');
+const map=text('sitemap.xml').replace(/<url>\n<loc>https:\/\/aimade\.world\/(?:en\/)?(?:play|share)\/[\s\S]*?<\/url>\n/g,'').replace('</urlset>',[0,1].map(i=>`<url>\n<loc>${SITE}${share.path(i)}</loc>\n<lastmod>${DAY}</lastmod>\n<changefreq>monthly</changefreq>\n<priority>${i?'0.8':'0.9'}</priority>\n</url>\n`).join('')+[0,1].map(i=>entry({slug:'club'},i)+games.map(g=>entry(g,i)).join('')).join('')+'</urlset>');
 // Plain links in the page source, so a crawler that runs no script still finds every game.
 const foot=`<!--games:start--><div class="wrap footer-games" role="navigation" aria-label="遊戲 / Games">${games.map(g=>`<a href="/play/${g.slug}/" data-game="${g.slug}">${esc(g.title[0])}</a>`).join('')}<a href="/share/" data-share>${esc(share.words.foot[0])}</a></div><!--games:end-->`,MARK=/<!--games:start-->[\s\S]*?<!--games:end-->/,home=text('index.html');
 if(!MARK.test(home))throw Error('index.html has no <!--games:start--> … <!--games:end--> block');
-const files=[...[0,1].flatMap(i=>games.map(g=>[`${base(i).slice(1)}${g.slug}/index.html`,page(g,i)])),...[0,1].map(i=>[`${share.path(i).slice(1)}index.html`,share.page(i,{SITE,V,games})]),['sitemap.xml',map],['index.html',home.replace(MARK,()=>foot)]],check=process.argv.includes('--check');let stale=0;
+const files=[...[0,1].map(i=>[base(i).slice(1)+"club/index.html",clubIndex(games,i,V)]),...[0,1].flatMap(i=>games.map(g=>[`${base(i).slice(1)}${g.slug}/index.html`,page(g,i)])),...[0,1].map(i=>[`${share.path(i).slice(1)}index.html`,share.page(i,{SITE,V,games})]),['sitemap.xml',map],['index.html',home.replace(MARK,()=>foot)]],check=process.argv.includes('--check');let stale=0;
 for(const [file,body] of files){const full=path.join(root,file),now=fs.existsSync(full)?text(file):'';if(now===body)continue;if(check){stale++;console.error('stale',file)}else{fs.mkdirSync(path.dirname(full),{recursive:true});fs.writeFileSync(full,body);console.log('wrote',file)}}
 if(stale)process.exitCode=1;
