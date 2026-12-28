@@ -1,0 +1,44 @@
+/* Man Lei Arcade */
+.manlei,.manlei *{box-sizing:border-box}
+.manlei{margin:0;background-color:#14122e;background-image:linear-gradient(#ffffff05 1px,transparent 1px),linear-gradient(90deg,#ffffff05 1px,transparent 1px);background-size:35px 35px;color:#fff2cf;font-family:"PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.manlei a,.ml-back,.trials a{color:inherit;text-decoration:none}
+.manlei main{width:min(100% - 30px,1040px);margin:auto}
+.manlei nav,.tileline,.beat,.caption,.division,.trials h3,.trials a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.manlei nav{height:62px;font-weight:800}
+.manlei nav a{padding:8px 0}
+.manlei nav a:last-child{border:1px solid #5b537f;padding:6px 15px;border-radius:24px;font-size:14px}
+.manlei header{border-radius:20px;background:#ff4955;padding:5px;box-shadow:0 7px #a12152,0 15px 35px #01001555;position:relative}
+.manlei .shop{text-align:center;border:3px solid #ffe5bd;border-radius:16px;background:radial-gradient(ellipse at top,#233b59 8%,#191333 86%);padding:16px clamp(16px,5vw,52px) 22px}
+.manlei .caption{font-size:clamp(11px,2.9vw,14px);color:#ffdc78;font-weight:900;line-height:1.5;letter-spacing:1px}
+.manlei .caption b{font-family:Arial,sans-serif;letter-spacing:2px}
+.manlei .caption:before,.manlei .caption:after{content:"";flex:1;border-top:2px solid #ffc34a88}
+.manlei h1{font-size:clamp(43px,13vw,89px);font-weight:1000;letter-spacing:.075em;line-height:1.15;margin:10px auto 13px;color:#ffdf57;text-shadow:0 4px #b3324b,0 7px #5e1c4d,0 0 24px #ef36967a;transform:skew(-6deg)}
+.manlei h1 span{color:#ecffee;text-shadow:0 4px #00a699,0 7px #11637f,0 0 22px #24f4d26b}
+.manlei header p{margin:0;font-weight:750;font-size:clamp(14px,3.6vw,18px)}
+.division{margin:36px 0 14px}.division h2{margin:0;font-size:23px}.division span{font-size:14px;color:#c3bde7}
+.manlei .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.manlei article{background:#252146;border-radius:17px;overflow:hidden;box-shadow:0 5px #0c0920,inset 0 0 0 1px #453e68;display:flex;flex-direction:column}
+.manlei .tile{display:block;flex:1}
+.tile img{display:block;aspect-ratio:1200/630;width:100%;height:auto;background:#342c57}
+.tileline{padding:12px 15px 6px}.tileline h2{font-size:20px;margin:0}.tileline span{border:1px solid #696085;padding:3px 8px;font-size:12px;border-radius:20px;color:#ecdbff}
+.tile p{font-size:14px;line-height:1.5;color:#cfc8ee;margin:0 15px 15px}
+.beat{border-top:1px dashed #564c7a;padding:12px 15px;font-size:13px;flex-wrap:wrap}
+.beat span{color:#a8eadc}.beat b,.manlei footer a{color:#ffda52}
+.manlei article:hover,.manlei article:focus-within{outline:2px solid #fecc54}
+.manlei .beat:hover{background:#4b3666}
+.manlei footer{text-align:center;font-size:14px;color:#cac2e5;margin:36px 0 45px;line-height:1.7}
+.manlei footer a{display:inline-block;margin-top:15px;font-weight:800}
+@media(max-width:840px){.manlei .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 10px}.tileline span{display:none}.tileline{padding:10px 11px 5px}.tileline h2{font-size:17px}.tile p{font-size:13px;margin:0 11px 10px}.beat{padding:9px 11px;gap:4px;font-size:12px}.beat b{display:block;min-width:100%;font-size:14px}}
+@media(max-width:345px){.manlei main{width:calc(100% - 20px)}.manlei .caption b{letter-spacing:0}.tileline h2{font-size:15px}}
+.about .ml-back{display:inline-block;font-weight:800;margin-bottom:18px;color:#ffd257}
+.about .trials{padding:16px 20px;margin-bottom:30px;border-radius:16px;background:#252044;max-width:490px}
+.trials h3{margin:0 0 8px;color:#ffda55;font-size:19px}.trials h3 span{font-size:14px;color:#cbc1ea}
+.trials ol{padding:0;list-style:none;margin:0}.trials li{margin:0}.trials a{min-height:44px;color:#fff3de;border-top:1px solid #43395d}.trials b{color:#feaf71;width:24px}.trials strong{margin-left:auto;color:#a5f4de}
+.trials p{margin:6px 0 0;font-size:13px}
+.about .more a{display:flex;min-height:46px;align-items:center;background:#252044;border-radius:12px;padding:8px 12px}
+.about .more a:hover{color:#ffd23f}
+body[data-game] .card .go{background:#ffda52;color:#181031}
+body[data-game] .card .go:hover{background:#fff3bf}
+body[data-game][data-state=ready] #panel{background:linear-gradient(#0e0a2008,#0e0a2022 35%,#0e0a2099);align-items:end;padding-bottom:clamp(14px,4vh,50px)}
+body[data-game][data-state=ready] .card{box-shadow:0 8px 0 #08051c70;border:1px solid #ffffff45;background:#181533f7;padding:19px 22px}
+@media(max-height:570px){body[data-game][data-state=ready] .card{padding:12px 18px}body[data-game][data-state=ready] #panel{padding:10px}}

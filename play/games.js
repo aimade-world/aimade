@@ -10,6 +10,400 @@
       ['切走的部分不會回來，只有連續三次完美對準才能把闊度贏回一點。','A sliced-off edge is gone for good. Only three perfect drops in a row win some width back.'],
       ['疊到 14 層天色轉黃昏，28 層入黑，42 層以上滿天星。','The sky turns to sunset at 14 decks, dusk at 28 and a full night sky past 42.']]},
   {
+    "slug": "shutter",
+    "by": "萬利遊戲",
+    "color": "#186280",
+    "title": [
+      "維港打卡王",
+      "Harbour Snap"
+    ],
+    "line": [
+      "跟實紅帆船，影張維港明信片。",
+      "Track a red junk across Victoria Harbour."
+    ],
+    "how": [
+      "撳實紅帆船跟住佢行，對焦圈滿咗就會自動影相。影得正，分數更高。",
+      "Press and follow the red sailboat. Fill the focus ring to take a photo. Keep it centred for more points."
+    ],
+    "unit": [
+      "分",
+      "pts"
+    ],
+    "tag": [
+      "追焦",
+      "Tracking"
+    ],
+    "tips": [
+      [
+        "手指貼住帆船約 0.4 秒，影到得 1 分。",
+        "Stay on the junk for about 0.4 seconds to earn a point."
+      ],
+      [
+        "影正中間得 3 分，仲會加 0.6 秒。",
+        "A centred photo earns 3 points and 0.6 extra seconds."
+      ],
+      [
+        "連續影正三次，由第三張起每張 5 分。",
+        "Get three centred shots in a row for 5 points per shot from then on."
+      ]
+    ]
+  },
+  {
+    "slug": "roast",
+    "by": "萬利遊戲",
+    "color": "#b93421",
+    "title": [
+      "燒味斬料",
+      "Roast Pork Chop Shop"
+    ],
+    "line": [
+      "脆皮燒肉送到，睇準一刀斬到件件一樣厚。",
+      "Slice the crackling into even pieces as the roast slides past."
+    ],
+    "how": [
+      "燒肉向左移。等肉頭嘅三角標記入綠格，撳一下斬落去。愈近中心愈高分。",
+      "The roast moves left. Tap when the triangle on its tip enters the green strip. Aim for the middle."
+    ],
+    "unit": [
+      "分",
+      "points"
+    ],
+    "tag": [
+      "節奏",
+      "Timing"
+    ],
+    "tips": [
+      [
+        "斬中綠格得 1 分，正中間得 3 分。撳早咗會太薄，遲咗就太厚。",
+        "A cut in the green zone earns 1 point. Hit the centre for 3. Cut early for a thin slice or late for a thick one."
+      ],
+      [
+        "開局有 18 秒。每連中 4 刀加 1 秒。斬歪或者漏斬，連斬次數就要由頭計。",
+        "Start with 18 seconds. Every four good cuts in a row add 1 second. A bad cut or a missed slice breaks the streak."
+      ],
+      [
+        "斬得愈多，燒肉移得愈快。電腦可以撳空白鍵斬。",
+        "The roast speeds up with every good cut. On a keyboard, press Space to chop."
+      ]
+    ]
+  },
+  {
+    "slug": "taxi",
+    "by": "萬利遊戲",
+    "color": "#bd3426",
+    "title": [
+      "的士入錶",
+      "Taxi Escape"
+    ],
+    "line": [
+      "架紅的畀人泊死咗！郁開幾架車，畀司機出閘開工。",
+      "A red taxi is boxed in. Move the other vehicles and get the driver back on the road."
+    ],
+    "how": [
+      "沿住車身方向拖郁啲車，清出一條路，再將紅的拖到右邊出口。22 秒內每放走一架的士計一分。",
+      "Slide vehicles along their length to clear a path. Drag the red taxi to the exit on the right. Each taxi out scores a point in 22 seconds."
+    ],
+    "tag": [
+      "解謎",
+      "Puzzle"
+    ],
+    "unit": [
+      "架",
+      "taxis"
+    ],
+    "tips": [
+      [
+        "第一關先將藍車向上推一格，再將紅的向右拖到底。",
+        "On the first board, slide the blue car up one space. Then drag the red taxi all the way to the right."
+      ],
+      [
+        "橫車只可以左右移，直車只可以上下移。車同車之間要有空位先郁到。",
+        "Horizontal vehicles move left or right. Vertical vehicles move up or down. You need an empty space to slide into."
+      ],
+      [
+        "撳「還原」可以重新排好而家嗰關，之前嘅分數照計，時間亦會繼續倒數。",
+        "Reset restores the current car park. You keep your points and the clock keeps ticking."
+      ]
+    ]
+  },
+  {
+    "slug": "curl",
+    "by": "萬利遊戲",
+    "color": "#b5362f",
+    "title": [
+      "冰室滑杯",
+      "Lemon Tea Curling"
+    ],
+    "line": [
+      "隔住成張冰室枱，將凍檸茶滑入靶心。",
+      "Slide a glass of iced lemon tea across the café counter and land on the bullseye."
+    ],
+    "how": [
+      "向上掃出凍檸茶，掃得愈長滑得愈遠。杯中心停喺紅圈有 1 分、綠圈 3 分、黃心 5 分。限時內盡量多入幾杯！",
+      "Swipe upwards to slide your tea. Longer swipes send it farther. Where the glass centre stops earns 1 on red, 3 on green or 5 on yellow. Score as much as you can before time runs out."
+    ],
+    "unit": [
+      "分",
+      "points"
+    ],
+    "tag": [
+      "力度",
+      "Finesse"
+    ],
+    "tips": [
+      [
+        "第一杯試吓垂直向上掃三格瓷磚。每杯之後個靶都會移位。",
+        "For the first shot, swipe straight up three tiles. The target moves after each shot."
+      ],
+      [
+        "借枱邊反彈再入圈，額外加 2 分。每杯只計一次反彈獎勵。",
+        "Bounce off a rail and finish inside the target for two extra points. This bonus counts once per shot."
+      ],
+      [
+        "停喺黃心加 1.8 秒。夠鐘嗰刻滑緊嘅一杯照計。",
+        "A bullseye adds 1.8 seconds. A glass already sliding when time expires can still score."
+      ],
+      [
+        "電腦用左右鍵瞄準，上下鍵調力度，空白鍵出手。",
+        "On a keyboard, aim with left and right, adjust power with up and down and press Space to slide."
+      ]
+    ]
+  },
+  {
+    "slug": "sign",
+    "by": "萬利遊戲",
+    "color": "#44214f",
+    "title": [
+      "旺角招牌王",
+      "Neon Merge"
+    ],
+    "line": [
+      "由茶檔升到酒樓，一撳連消幾多塊招牌？",
+      "Build a neon street, one matching sign at a time."
+    ],
+    "how": [
+      "撳一行放低招牌。同款招牌碰到就合併升級，連鎖合併有額外分。",
+      "Tap a column to drop a sign. Matching neighbours merge into a higher level. Chain the merges for bonus points."
+    ],
+    "unit": [
+      "分",
+      "pts"
+    ],
+    "tag": [
+      "合併",
+      "Merging"
+    ],
+    "tips": [
+      [
+        "黃色箭嘴指住下方有同款招牌嘅位置。",
+        "Yellow arrows show a direct match below."
+      ],
+      [
+        "先向下合併，再睇左右。一次合併得 2 分，連兩次得 6 分。",
+        "Merges check below first, then either side. One match earns 2 points, two in a chain earn 6."
+      ],
+      [
+        "每行最多六塊，全部滿晒或者夠鐘就收工。",
+        "Each column fits six signs. The round ends when all are full or time runs out."
+      ]
+    ]
+  },
+  {
+    "slug": "sparrow",
+    "by": "萬利遊戲",
+    "color": "#176b5c",
+    "title": [
+      "麻雀仔食蛋撻",
+      "Sparrow’s Egg Tart Run"
+    ],
+    "line": [
+      "一啖蛋撻，多一隻跟尾雀仔。天台仲有幾多位轉彎？",
+      "Every egg tart adds another chick. How long can you weave across the roof?"
+    ],
+    "how": [
+      "上下左右掃，帶麻雀仔食蛋撻。頭 10 秒可以穿過畫面邊緣。避開風扇、自己條尾同升起嘅紅欄，冇晒三粒心或者夠鐘就返巢。",
+      "Swipe in four directions to collect egg tarts. Wrap around the edges for the first 10 seconds. Avoid fans, your tail and the red fences. The run ends when time or your three hearts run out."
+    ],
+    "unit": [
+      "個",
+      "tarts"
+    ],
+    "tag": [
+      "走位",
+      "Steering"
+    ],
+    "tips": [
+      [
+        "開局直飛就食到第一個蛋撻，每個加 1 分同 2 秒。",
+        "Fly straight to collect your first tart. Each one adds a point and two seconds."
+      ],
+      [
+        "可以用方向鍵轉彎。想掉頭就分兩次轉，唔可以直接向後飛。",
+        "Arrow keys work too. Make two turns to reverse direction. You can’t fly straight backwards."
+      ],
+      [
+        "紅欄出現之前有 3 秒預警。雀仔排到 12 隻，最後 8 隻就會飛走。",
+        "You get three seconds of warning before the fences close. When your flock reaches 12 birds, the last eight fly off."
+      ]
+    ]
+  },
+  {
+    "slug": "estate",
+    "by": "萬利遊戲",
+    "color": "#284377",
+    "title": [
+      "屋邨熄燈",
+      "Estate Lights Out"
+    ],
+    "line": [
+      "晚安邨仲有幾戶未熄燈。撳邊扇窗可以一次過熄晒？",
+      "A few flats are still glowing. Which window will put the block to bed?"
+    ],
+    "how": [
+      "撳一扇窗，連同上下左右四個鄰居一齊開關燈。全部熄晒就過一座，限時 20 秒。",
+      "Tap a window to switch it and its neighbours above, below, left and right. Turn every light off to clear a block. You have 20 seconds."
+    ],
+    "tag": [
+      "推理",
+      "Logic"
+    ],
+    "unit": [
+      "座",
+      "blocks"
+    ],
+    "tips": [
+      [
+        "第一座撳正中間嗰扇窗就得。之後試吓由角落入手，角落只會影響三戶。",
+        "Start by tapping the middle window. A corner changes just three flats, so try those when you need a smaller move."
+      ],
+      [
+        "同一扇窗撳兩次就會還原，斜對面嘅窗唔受影響。",
+        "Tapping the same window twice undoes the move. Diagonal neighbours stay as they are."
+      ],
+      [
+        "卡住可以撳「提示」，綠框會圈住下一步。用鍵盤可以撳方向鍵揀窗，空白鍵開關燈。",
+        "Stuck? Tap Hint to highlight a useful next move. On a keyboard, choose a window with the arrow keys and press Space to switch it."
+      ]
+    ]
+  },
+  {
+    "slug": "mail",
+    "by": "萬利遊戲",
+    "color": "#3156a3",
+    "title": [
+      "香港分信局",
+      "Hong Kong Mail Rush"
+    ],
+    "line": [
+      "一封又一封，港島、九龍、新界分清楚！",
+      "Sort the mail for Hong Kong Island, Kowloon and the New Territories."
+    ],
+    "how": [
+      "睇信封嘅顏色同地區，向左掃去港島、向上掃去九龍、向右掃去新界。",
+      "Match the letter to its postbox. Swipe left for HK Island, up for Kowloon or right for the New Territories."
+    ],
+    "unit": [
+      "分",
+      "points"
+    ],
+    "tag": [
+      "反應",
+      "Reflex"
+    ],
+    "tips": [
+      [
+        "紅色帆船代表港島，綠色鐘樓代表九龍，藍色山峰代表新界。",
+        "Look for a boat on red for HK Island, a clock tower on green for Kowloon and mountains on blue for the New Territories."
+      ],
+      [
+        "開局有 18 秒。每封啱區得 1 分，每連中第 5 封就值 3 分，仲加 1.25 秒。分錯區會斷連勝。",
+        "Start with 18 seconds. Each correct letter earns 1 point. Every fifth in a row earns 3 instead and adds 1.25 seconds. A mistake breaks the streak."
+      ],
+      [
+        "短短掃一下就得，唔使拖到郵筒。電腦可以用左、上、右方向鍵。",
+        "A short flick is enough. On a keyboard, use the left, up and right arrow keys."
+      ]
+    ]
+  },
+  {
+    "slug": "bao",
+    "by": "萬利遊戲",
+    "color": "#096956",
+    "title": [
+      "點心拉拉鏈",
+      "Dim Sum Link"
+    ],
+    "line": [
+      "一手拉晒相同點心，放手上菜！",
+      "Join matching bites in one long chain, then lift to serve."
+    ],
+    "how": [
+      "撳住一件點心，上下左右拖去相鄰嘅同款點心。連到兩件或以上就可以放手上菜。",
+      "Drag through matching neighbours up, down, left or right. Release a chain of two or more to serve it."
+    ],
+    "unit": [
+      "分",
+      "points"
+    ],
+    "tag": [
+      "配對",
+      "Matching"
+    ],
+    "tips": [
+      [
+        "每件 1 分，一次連到最少 4 件會額外加 3 分。",
+        "Each bite earns 1 point. Serve at least four at once for 3 extra points."
+      ],
+      [
+        "開局有 18 秒。一次連到最少 5 件，仲可以加 0.8 秒。",
+        "Start with 18 seconds. A chain of five or more adds 0.8 seconds."
+      ],
+      [
+        "想轉彎可以沿路拖返上一件。搵唔到路就留意發光嘅蒸籠。",
+        "Drag back one bite to undo a step. If you get stuck, look for the glowing baskets."
+      ]
+    ]
+  },
+  {
+    "slug": "sampan",
+    "by": "萬利遊戲",
+    "color": "#0d687f",
+    "title": [
+      "避風塘打磚",
+      "Sampan Breakout"
+    ],
+    "line": [
+      "駕舢舨接住救生圈，彈上去撞散成排彩色貨櫃。",
+      "Steer a sampan and bounce the life ring through rows of colourful cargo."
+    ],
+    "how": [
+      "左右拖動舢舨，接住跌落嚟嘅救生圈。每撞散一個貨櫃計一分，限時 20 秒。",
+      "Drag left or right to catch the falling ring. Each crate you break scores one point. You have 20 seconds."
+    ],
+    "tag": [
+      "反彈",
+      "Bounce"
+    ],
+    "unit": [
+      "個",
+      "crates"
+    ],
+    "tips": [
+      [
+        "用船中間接，救生圈會直上。用船邊接，就可以斜彈去兩邊。",
+        "Catch the ring in the middle to send it straight up. Use the edges to angle it towards the sides."
+      ],
+      [
+        "接唔到會自動再開波，分數照計，倒數唔會停。清晒一批貨櫃就會補貨。",
+        "Miss a catch and another ring launches automatically. Your score stays and time keeps running. Clear all the cargo for a fresh load."
+      ],
+      [
+        "電腦可以移動滑鼠，或者用左右方向鍵控制舢舨。",
+        "On a computer, move the mouse or steer with the left and right arrow keys."
+      ]
+    ]
+  },
+  {
     "slug": "bus", "club": "bus", "title": ["趕巴士！", "Catch That Bus!"], "color": "#bd3826",
     "line": ["架巴士就嚟開！你對手指跑得幾快？", "The bus is pulling away. How fast can your fingers run?"],
     "how": ["撳畫面任何位置，一下跑一步。第一下開始計時，夠鐘前跑足指定步數就上到車。", "Tap anywhere to run, one step per tap. Your first tap starts the clock. Hit the step target before the bus leaves."],

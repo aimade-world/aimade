@@ -160,3 +160,7 @@ body{overflow-x:clip}.brand .mark{background:var(--accent);color:var(--on)}nav a
 @media(max-width:760px){.street-copy{padding:26px 24px 0}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.play-cover{border-radius:14px;margin-bottom:8px}.play-card strong{font-size:16px}.play-line{font-size:13px}.on{left:6px;bottom:6px;padding:1px 9px;font-size:12px}.ranks ol{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){nav .nav-guide{display:none}.street{height:590px}.street-copy{padding:24px 16px 0}.street-copy h1{font-size:50px}.street-copy p{font-size:15px;margin:10px 0 16px}.street-copy .actions .btn{flex:1;padding:0 12px;min-height:52px;font-size:16px}.scene{inset:auto auto 0 -430px;width:1010px;height:392px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stats b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.tram{transform:translateX(560px)}}
+
+#games .ml-set{display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;margin:0 0 18px;border-radius:12px;border:1px solid #6a559a;background:#2d214b;color:#ffe486;font-size:15px;text-decoration:none;font-weight:800}
+#games .ml-set span{display:inline-block;border-radius:8px;padding:3px 8px;color:#21193c;background:#ffdc62;font-weight:900}
+#games .ml-set:hover{border-color:#ffdc62}
