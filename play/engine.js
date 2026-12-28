@@ -39,6 +39,9 @@ const api={W,H,T,en,calm,g,tone,
   box(x,y,w,h,r,fill,stroke,line=2){g.beginPath();g.roundRect(x,y,Math.max(0,w),Math.max(0,h),Math.min(r,Math.max(0,w)/2,Math.max(0,h)/2));if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=line;g.stroke()}},
   dot(x,y,r,fill){g.beginPath();g.arc(x,y,Math.max(0,r),0,6.2832);g.fillStyle=fill;g.fill()},
   text(s,x,y,size,color,align='center',weight=900){g.font=`${weight} ${size}px "Space Grotesk","Noto Sans TC",system-ui,sans-serif`;g.textAlign=align;g.textBaseline='middle';g.fillStyle=color;g.fillText(s,x,y)},
+  heart(x,y,s,fill){g.beginPath();g.moveTo(x,y+s*.9);g.bezierCurveTo(x-s*1.6,y-s*.2,x-s*.7,y-s*1.2,x,y-s*.4);g.bezierCurveTo(x+s*.7,y-s*1.2,x+s*1.6,y-s*.2,x,y+s*.9);g.fillStyle=fill;g.fill()},
+  hearts(n,max=3,x=28,y=32){for(let i=0;i<max;i++)api.heart(x+i*30,y,11,i<n?'#ff5a5a':'#0000004d')},
+  meter(v,color='#ffd23f',y=16){api.box(20,y,W-40,10,5,'#0000004d');api.box(20,y,(W-40)*Math.max(0,Math.min(1,v)),10,5,color)},
   over(){if(state!=='play')return;state='over';overAt=performance.now();api.bad();api.shake(9);try{navigator.vibrate?.(60)}catch{}setTimeout(showOver,750)}
 };
 function start(){wake();round=api_.start(slug);score=0;bits=[];notes=[];shake=0;$('score').textContent=0;def.reset();state='play';panel.hidden=true;document.body.dataset.state='play';canvas.focus({preventScroll:true});window.scrollTo(0,0)}
@@ -79,7 +82,7 @@ function joinBoard(box,points,ticket){
     form.append(label,input,go,el('p','small',problem||T('暱稱會公開，請勿用真實姓名。','Nicknames are public. Please do not use your real name.')));
     form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim().replace(/\s+/g,' ');if(name)send(name)});box.replaceChildren(form);if(problem)input.focus();
   };
-  savedName()?send(savedName()):ask();
+  Promise.resolve(ticket).then(id=>id?(savedName()?send(savedName()):ask()):box.replaceChildren(el('p','small',T('這次未能上榜，成績已存在這個瀏覽器。','Could not reach the board. Your best is saved in this browser.'))));
 }
 let boardData=null,boardSpan='week';
 function drawBoard(){
@@ -114,7 +117,7 @@ api.keys={};
 addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;const nav=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(e.key);
   if(state!=='play'||e.target.closest?.('button,a,input'))return;if(nav)e.preventDefault();api.keys[e.key]=true;
-  if(def.key)def.key(e.key);else if([' ','Enter'].includes(e.key)&&!e.repeat){wake();def.tap?.(W/2,H/2)}
+  if(def.key)def.key(e.key,e.repeat);else if([' ','Enter'].includes(e.key)&&!e.repeat){wake();def.tap?.(W/2,H/2)}
 });
 addEventListener('keyup',e=>{api.keys[e.key]=false});addEventListener('blur',()=>{api.keys={};held=false});
 function paintMute(){$('mute').setAttribute('aria-pressed',String(muted));$('mute').setAttribute('aria-label',T('靜音','Mute'));$('mute').dataset.off=muted}

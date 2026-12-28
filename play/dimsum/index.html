@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ulntmokjyvbxmkdejagt.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0e0a20">
+<title>點心分籠｜免費網頁小遊戲 · AIMade</title>
+<meta name="description" content="白色放左，黃色放右，手要快。免下載、免登入，手機和電腦都能玩。">
+<link rel="canonical" href="https://aimade.world/play/dimsum/">
+<link rel="alternate" hreflang="zh-Hant" href="https://aimade.world/play/dimsum/">
+<link rel="alternate" hreflang="en" href="https://aimade.world/en/play/dimsum/">
+<link rel="alternate" hreflang="x-default" href="https://aimade.world/play/dimsum/">
+<meta property="og:site_name" content="AIMade">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:title" content="點心分籠｜打開就玩">
+<meta property="og:description" content="白色放左，黃色放右，手要快。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aimade.world/play/dimsum/">
+<meta property="og:image" content="https://aimade.world/play/dimsum/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%230f1222'/><text x='50' y='72' font-size='60' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='bold'>A</text></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/play/play.css?v=20261228b">
+<script defer src="/play/games.js?v=20261228b"></script>
+<script defer src="/play/board.js?v=20261228b"></script>
+<script defer src="/play/engine.js?v=20261228b"></script>
+<script defer src="/play/dimsum/game.js?v=20261228b"></script>
+</head>
+<body data-game="dimsum" style="--c:#b5521d">
+<header class="bar"><div class="side"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>更多遊戲</span></a></div><output id="score" aria-label="分數">0</output><div class="side"><button type="button" id="mute" aria-pressed="false" aria-label="靜音"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 10l4 4M21 10l-4 4"/></svg></button></div></header>
+<main>
+<div id="stage"><canvas id="game" tabindex="0" role="img" aria-label="點心分籠"></canvas><div id="panel"><div class="card"><h2>點心分籠</h2><noscript><p>這個遊戲需要 JavaScript。</p></noscript></div></div></div>
+<section class="about"><div id="board" hidden></div><h1>點心分籠</h1><p>白色放左，黃色放右，手要快。</p><h2>玩法</h2><p>點畫面左邊或右邊（或按左右鍵），把最下面那件點心放進對的蒸籠。放對加時間，放錯扣 2.5 秒，時間用完就結束。</p><h2>小貼士</h2><ul class="tips"><li>每個蒸籠下面的牌子畫著它收哪幾款，拿不準就看牌子。</li><li>放滿 12 件之後，兩個蒸籠會不時換邊；牌子變黃就是剛換了。</li><li>25 件之後多了叉燒包和蛋撻：叉燒包跟蝦餃一邊，蛋撻跟燒賣一邊。</li></ul><h2>免費、免下載</h2><p>《點心分籠》是 AIMade 的免費網頁小遊戲：不用下載、不用登入，用手機或電腦的瀏覽器打開就能玩。打個暱稱就可以登上每週排行榜，榜單逢星期一重新開始。</p><h2>更多遊戲</h2><ul class="more"><li><a href="/play/tram/"><img src="/play/tram/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>叮叮疊疊樂</span></a></li><li><a href="/play/slipper/"><img src="/play/slipper/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>打小人</span></a></li><li><a href="/play/fishball/"><img src="/play/fishball/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>魚蛋串串</span></a></li><li><a href="/play/squid/"><img src="/play/squid/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>夜釣墨魚</span></a></li><li><a href="/play/drip/"><img src="/play/drip/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>避開冷氣水</span></a></li><li><a href="/play/fireworks/"><img src="/play/fireworks/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>維港煙花</span></a></li><li><a href="/play/neon/"><img src="/play/neon/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>霓虹接線</span></a></li><li><a href="/play/dragon/"><img src="/play/dragon/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>舞龍追珠</span></a></li><li><a href="/play/colour/"><img src="/play/colour/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>三秒記色</span></a></li><li><a href="/play/typhoon/"><img src="/play/typhoon/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>十號風球</span></a></li><li><a href="/play/doors/"><img src="/play/doors/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>車門即將關上</span></a></li><li><a href="/play/lion/"><img src="/play/lion/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>舞獅採青</span></a></li><li><a href="/play/waffle/"><img src="/play/waffle/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>雞蛋仔出爐</span></a></li><li><a href="/play/minibus/"><img src="/play/minibus/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>小巴飛站</span></a></li><li><a href="/play/jianzi/"><img src="/play/jianzi/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>踢毽子</span></a></li><li><a href="/play/wish/"><img src="/play/wish/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>許願樹</span></a></li><li><a href="/play/milktea/"><img src="/play/milktea/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>絲襪奶茶</span></a></li><li><a href="/play/mahjong/"><img src="/play/mahjong/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>麻雀配對</span></a></li><li><a href="/play/change/"><img src="/play/change/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>街市找續</span></a></li><li><a href="/play/oddone/"><img src="/play/oddone/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>火眼金睛</span></a></li><li><a href="/play/queue/"><img src="/play/queue/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>派籌叫號</span></a></li><li><a href="/play/headcount/"><img src="/play/headcount/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>車上幾多人</span></a></li><li><a href="/play/ferry/"><img src="/play/ferry/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>小輪泊岸</span></a></li></ul><p class="made">AIMade 用 AI 製作。你選擇上榜，成績才會送出。 <a id="langLink" href="/en/play/dimsum/" hreflang="en" lang="en">English</a></p></section>
+</main>
+</body></html>

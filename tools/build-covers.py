@@ -11,7 +11,12 @@ import tempfile
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SLUGS = ["tram", "fishball", "drip", "neon", "colour", "doors", "site"]
+SLUGS = [
+    "tram", "fishball", "drip", "neon", "colour", "doors",
+    "slipper", "dimsum", "change", "oddone", "squid", "jianzi", "waffle", "dragon", "typhoon", "queue", "headcount", "ferry",
+    "milktea", "minibus", "wish", "lion", "fireworks", "mahjong",
+    "site",
+]
 BROWSERS = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",

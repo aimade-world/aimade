@@ -40,6 +40,14 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - Bump `V` in `tools/build-play.cjs` and the `?v=` values in `index.html` when game files change.
 - The site's own listing is excluded from recommendations, and "本週精選" becomes "推薦作品" once `featured.js` is over 14 days old.
 
+## Eighteen more games (December 28)
+- `play/games.js` now lists 24 games. The 18 new ones (`slipper` to `mahjong`) follow the same pattern: one `game.js` each, a cover drawn in `tools/covers.html`, pages written by `tools/build-play.cjs`.
+- `play/engine.js` gained three shared helpers for them: `hearts()` for lives, `meter()` for the time bar and `heart()`. A game's `key(k, repeat)` now receives the key-repeat flag, and a round that could not get a ticket from the backend no longer asks for a nickname.
+- `20261228_arcade_more_games.sql` adds their rows to `arcade_games` (safe to rerun). Until it is applied to the production project the new games are playable but have no visit or play count and no leaderboard; best scores stay in the browser.
+- Each limit in that file sits just above the fastest pace the game's own rules allow. Change it together with the game when a rule that sets the pace changes.
+- The home page leaders list shows games that have a leader first and fills up to six rows with open ones, instead of one row per game.
+- `tests/arcade.test.cjs` plays every game with random input in both languages on a stand-in engine, and fails on an exception, a missing engine helper or a score step that is not a whole number.
+
 ## Night street redesign and live numbers (December 25)
 - Supersedes the November layout notes above: the site is dark (tokens in `:root` of `assets/app.css`, `--on` is text on light or yellow fills), the wide-screen sidebar is gone, and type filters show as chips at every width.
 - The home page opens on an inline SVG street drawn in `assets/arcade.js`. The tram, stall, sign and passer-by link to their games. Motion is CSS only and stops for reduced motion. `render()` builds the page once per language; `paint()` then swaps only numbers, cards and leaders so the scene does not restart.
