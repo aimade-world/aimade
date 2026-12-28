@@ -54,6 +54,13 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - `20261228_arcade_open_scores.sql` raises the limits of those five games. Apply it to production before or together with this change: until then a score above the old limit is refused by the board.
 - `tests/open-scores.test.cjs` plays the five games with bots past their old targets.
 
+## Ten more games (December 29)
+- `play/games.js` now lists 60 games. The ten new ones are `cans`, `goldfish`, `boba`, `junction`, `scaffold`, `rps`, `pinwheel`, `hopscotch`, `mirror` and `alley`, built the same way as the earlier ones and placed between them in the list.
+- None of them ends at a fixed score: each runs until lives, time, daylight or paper run out, and each gets harder without a ceiling.
+- `20261229_arcade_ten_more_games.sql` adds their rows to `arcade_games` (safe to rerun). Until it is applied to the production project these games are playable but have no visit or play count and no leaderboard.
+- `tests/new-games.test.cjs` plays each of the ten with a simple bot that reads the game's `peek()`: a sensible player must score, a round must be able to end, and the score must stay inside the limits in the migration.
+- `boba` works out a pearl's whole flight when it is fired (`path`), so the aiming line and the shot can never disagree.
+
 ## Eighteen more games (December 28)
 - `play/games.js` now lists 24 games. The 18 new ones (`slipper` to `mahjong`) follow the same pattern: one `game.js` each, a cover drawn in `tools/covers.html`, pages written by `tools/build-play.cjs`.
 - `play/engine.js` gained three shared helpers for them: `hearts()` for lives, `meter()` for the time bar and `heart()`. A game's `key(k, repeat)` now receives the key-repeat flag, and a round that could not get a ticket from the backend no longer asks for a nickname.
