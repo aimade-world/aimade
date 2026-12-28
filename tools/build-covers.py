@@ -15,6 +15,7 @@ SLUGS = [
     "tram", "fishball", "drip", "neon", "colour", "doors",
     "slipper", "dimsum", "change", "oddone", "squid", "jianzi", "waffle", "dragon", "typhoon", "queue", "headcount", "ferry",
     "milktea", "minibus", "wish", "lion", "fireworks", "mahjong",
+    "order", "claw", "buns", "cross", "plane", "tray", "boat", "light", "lift", "kite", "puddle", "mop",
     "site",
 ]
 BROWSERS = [

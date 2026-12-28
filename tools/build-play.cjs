@@ -2,7 +2,7 @@
 // en/share/, from tools/share-page.cjs), the links in the footer of index.html and the addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
 // V is the cache version of the game files; DAY is the date search engines are told the pages last changed.
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228c',DAY='2026-12-28',SITE='https://aimade.world';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228d',DAY='2026-12-28',SITE='https://aimade.world';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=i=>(i?'/en':'')+'/play/',addr=(g,i)=>`${SITE}${base(i)}${g.slug}/`;
 const W={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],title:['｜免費網頁小遊戲 · AIMade',' – Free Browser Game, No Download · AIMade'],free:['免下載、免登入，手機和電腦都能玩。',' No download, no account. Plays on phones and computers.'],

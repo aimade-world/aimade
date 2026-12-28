@@ -40,6 +40,12 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - Bump `V` in `tools/build-play.cjs` and the `?v=` values in `index.html` when game files change.
 - The site's own listing is excluded from recommendations, and "本週精選" becomes "推薦作品" once `featured.js` is over 14 days old.
 
+## Twelve more games (December 28, second batch)
+- `play/games.js` now lists 50 games: these 12 were added on top of the 14 street arcade games (`club` entries, published separately the same day). The 12 new ones are `order`, `claw`, `buns`, `cross`, `plane`, `tray`, `boat`, `light`, `lift`, `kite`, `puddle` and `mop`, built the same way as the earlier ones.
+- `20261228_arcade_twelve_more_games.sql` adds their rows to `arcade_games` (safe to rerun). Until it is applied to the production project these games are playable but have no visit or play count and no leaderboard.
+- The score-limit test now reads every migration whose file name contains `arcade`, so a later batch only needs its own migration file.
+- `cross` lets the player step back up to two rows; only a row reached for the first time scores or adds time.
+
 ## Eighteen more games (December 28)
 - `play/games.js` now lists 24 games. The 18 new ones (`slipper` to `mahjong`) follow the same pattern: one `game.js` each, a cover drawn in `tools/covers.html`, pages written by `tools/build-play.cjs`.
 - `play/engine.js` gained three shared helpers for them: `hearts()` for lives, `meter()` for the time bar and `heart()`. A game's `key(k, repeat)` now receives the key-repeat flag, and a round that could not get a ticket from the backend no longer asks for a nickname.
