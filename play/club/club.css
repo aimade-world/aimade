@@ -109,6 +109,9 @@ h1{font-size:56px;margin:10px auto 19px}
 .about h1{text-align:left;transform:none;letter-spacing:0;text-shadow:none;font-size:clamp(26px,6vw,36px);margin:1em 0 .5em}
 .about nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
 .about h2{font-size:20px;color:var(--teal);margin:1.1em 0 .2em}
+.about .by{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 12px;font-size:15px}
+.about .by .avatar{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;font-size:14px;font-weight:800;color:var(--ink)}
+.av0{background:#ffd23f}.av1{background:#7be0c3}.av2{background:#ff9d7a}.av3{background:#9ec5ff}.av4{background:#e3a6ff}.av5{background:#c8f07a}
 .about p,.about .tips{margin:4px 0 10px;font-weight:560}
 .about .tips{padding-left:1.25em}
 .about .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(128px,38vw),1fr));list-style:none;padding:0;gap:12px 10px}

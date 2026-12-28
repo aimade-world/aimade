@@ -280,7 +280,7 @@ register('tower','菠蘿包疊疊樂','個',({ctx:c,s,accent,dark,light,rnd,soun
         s.y=base(s);s.age=0;s.hitY=s.y;
         const lean=clamp(s.goal*.61+dx*.00072,-.083,.083);
         const overhang=s.stack.slice(-3).reduce((sum,q)=>sum+q.dx,dx);
-        if(Math.abs(dx)>80-s.score*.76||Math.abs(overhang)>159){
+        if(Math.abs(dx)>Math.max(26,80-s.score*.76)||Math.abs(overhang)>159){
           s.phase='fall';s.life--;s.side=dx>=0?1:-1;
           s.v=-172;s.vx=158*s.side;s.omega=-.22*s.side;
           s.note=Math.abs(dx)>65?'接唔住！':'太斜喇！';sound('hit');
@@ -291,7 +291,6 @@ register('tower','菠蘿包疊疊樂','個',({ctx:c,s,accent,dark,light,rnd,soun
           const exact=Math.abs(dx)<13;if(exact)s.perfect++;
           s.note=exact?'正中！ +1':Math.abs(dx)>52?'好險！ +1':'接到！ +1';
           sound(exact?'win':'pop');
-          if(s.score>=20){s.note='滿載！';finish('疊滿 20 個菠蘿包，正中 '+s.perfect+' 次！')}
         }
       }
     }else if(s.phase==='fall'){
@@ -342,9 +341,9 @@ register('tower','菠蘿包疊疊樂','個',({ctx:c,s,accent,dark,light,rnd,soun
     }
     if(a.phase==='fall')tag(200,124,150,a.note,red,cream,19);
     c.restore();
-    if(a.final)footer(a,a.life?'廿個包，出爐！':'個包跌咗落地！','總共 '+a.score+' 個　·　正中 '+a.perfect+' 次',a.life?accent:red);
+    if(a.final)footer(a,'個包跌咗落地！','總共 '+a.score+' 個　·　正中 '+a.perfect+' 次',red);
     else if(a.phase==='fall')footer(a,'仲有 '+a.life+' 次機會','等下一個包對準先撳。',red);
-    else footer(a,a.phase==='idle'?'撳一下，放低個包！':'對準下面，再撳一下','疊滿 20 個就贏　·　太偏會跌落嚟');
+    else footer(a,a.phase==='idle'?'撳一下，放低個包！':'對準下面，再撳一下','冇上限，疊得愈高愈好　·　太偏會跌落嚟');
   }
   return {bg,step,draw,down};
 });
@@ -401,8 +400,8 @@ register('tea','奶茶七分滿','杯',({ctx:c,s,accent,dark,light,rnd,sound,fin
     let aim=s.aim;
     for(let i=0;i<12&&Math.abs(aim-s.aim)<.095;i++)aim=(9+Math.floor(rnd()*10))*.05;
     s.aim=aim;s.age=0;s.liquid=0;s.foam=0;s.open=0;s.held=0;s.phase='ready';
-    s.tol=Math.max(.039,.085-s.score*.0042);
-    s.rate=.325+Math.min(.18,s.score*.016)+rnd()*.047;
+    s.tol=Math.max(.022,Math.max(.039,.085-s.score*.0042)-Math.max(0,s.score-11)*.0012);
+    s.rate=.325+Math.min(.18,s.score*.016)+Math.min(.16,Math.max(0,s.score-11)*.008)+rnd()*.047;
     s.travel=.255+rnd()*.075;s.over=false;
   }
   function down(){
@@ -424,7 +423,7 @@ register('tea','奶茶七分滿','杯',({ctx:c,s,accent,dark,light,rnd,sound,fin
       s.score++;if(gap<=.016)s.perfect++;
       sound(gap<=.016?'win':'pop');
     }else{s.life--;sound('hit')}
-    if(s.score>=12||!s.life)finish('斟啱 '+s.score+' 杯，當中 '+s.perfect+' 杯啱啱好！');
+    if(!s.life)finish('斟啱 '+s.score+' 杯，當中 '+s.perfect+' 杯啱啱好！');
   }
   function step(dt){
     s.age+=dt;
@@ -527,13 +526,13 @@ register('tea','奶茶七分滿','杯',({ctx:c,s,accent,dark,light,rnd,sound,fin
       const text=a.ok?Math.abs(a.liquid+a.foam-a.aim)<=.016?'啱啱好！':'斟得靚！':a.over?'瀉晒喇！':f<a.aim?'斟少咗！':'斟多咗！';
       tag(200,166,158,text,a.ok?accent:red,cream,21);
       if(a.ok)confetti(200,172,a.age);
-      footer(a,a.final?(a.life?'十二杯，收工！':'今日收檔喇！'):a.ok?'成功！ +1 杯':'差 '+Math.abs(Math.round(100*(a.liquid+a.foam-a.aim)))+'%，再嚟過',
+      footer(a,a.final?'今日收檔喇！':a.ok?'成功！ +1 杯':'差 '+Math.abs(Math.round(100*(a.liquid+a.foam-a.aim)))+'%，再嚟過',
         a.final?'斟啱 '+a.score+' 杯　·　完美 '+a.perfect+' 杯':'目標 '+label+'　·　你斟咗 '+Math.round(100*(a.liquid+a.foam))+'%',a.ok?accent:red);
     }else{
       tag(66,79,118,'目標 '+prompt,gold,ink,16);
       tag(333,79,113,'第 '+(a.total+1)+' 杯',accent,cream,16);
       footer(a,a.phase==='tap'?'撳耐少少先！':a.phase==='pour'?'放手就會停！':a.phase==='settle'?'等奶茶落晒…':'撳住斟奶茶，放手停！',
-        '預早放手，連奶泡斟到綠線內　·　目標 12 杯');
+        '預早放手，連奶泡斟到綠線內　·　錯三杯先收檔');
     }
   }
   return {bg,down,up,step,draw};
@@ -685,16 +684,16 @@ register('dimsum','點心記憶王','籠',({ctx:c,s,accent,dark,light,rnd,shuffl
     const count=s.score<2?4:s.score<6?6:9;
     s.count=count;s.items=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,count);
     s.target=s.items[Math.floor(rnd()*count)];s.picked=-1;
-    s.show=2.4-.065*s.score;s.limit=Math.max(3.6,6.3-.25*s.score);
+    s.show=Math.max(1,2.4-.065*s.score);s.limit=Math.max(3.6,6.3-.25*s.score);
     s.swaps=[];s.idx=0;
-    const N=1+Math.floor(s.score/3),special=Math.floor(rnd()*N);
+    const N=Math.min(9,1+Math.floor(s.score/3)),special=Math.floor(rnd()*N);
     const forecast=s.items.slice();
     for(let i=0;i<N;i++){
       const a=i===special?forecast.indexOf(s.target):Math.floor(rnd()*count);
       const b=(a+1+Math.floor(rnd()*(count-1)))%count;
       s.swaps.push([a,b]);[forecast[a],forecast[b]]=[forecast[b],forecast[a]];
     }
-    s.duration=.85-Math.min(.37,.032*s.score);s.age=0;
+    s.duration=.85-Math.min(.37,.032*s.score)-Math.min(.16,Math.max(0,s.score-12)*.008);s.age=0;
   }
   configure();
   function pos(a,n){
@@ -705,7 +704,7 @@ register('dimsum','點心記憶王','籠',({ctx:c,s,accent,dark,light,rnd,shuffl
   function mark(n){
     s.picked=n;s.ok=s.items[n]===s.target;s.age=0;s.phase='result';
     if(s.ok){s.score++;sound('win')}else{s.life--;sound('hit')}
-    if(s.score>=12||s.life===0)finish('認啱 '+s.score+' 籠點心，最後一輪有 '+s.count+' 籠。');
+    if(s.life===0)finish('認啱 '+s.score+' 籠點心，最後一輪有 '+s.count+' 籠。');
   }
   function down(x,y){
     if(s.phase==='idle'){s.phase='memorize';s.age=0;sound('pop');return}
@@ -767,9 +766,9 @@ register('dimsum','點心記憶王','籠',({ctx:c,s,accent,dark,light,rnd,shuffl
       R(18,496,364,9,4,ink,null);if(w>0)R(20,498,w,5,2,w<80?'#ff7761':gold,null);
     }
     if(result){
-      footer(a,a.final?(a.life?'十二關過晒喇！':'今日飲到呢度！'):a.ok?'搵到喇！ +1 籠':a.picked===-1?'夠鐘喇！':'開錯籠喇！',
+      footer(a,a.final?'今日飲到呢度！':a.ok?'搵到喇！ +1 籠':a.picked===-1?'夠鐘喇！':'開錯籠喇！',
         names[a.target]+' 喺 '+(right+1)+' 號位　·　你搵到 '+a.score+' 籠',a.ok?accent:red);
-    }else if(a.phase==='idle')footer(a,'撳一下開始，記住位置！','睇實邊兩籠換位，搵返'+names[a.target]+'　·　過 12 關');
+    }else if(a.phase==='idle')footer(a,'撳一下開始，記住位置！','睇實邊兩籠換位，搵返'+names[a.target]+'　·　錯三次先完');
     else if(open)footer(a,'記實'+names[a.target]+'喺邊度！','就嚟冚蓋，睇住發光嗰籠。');
     else if(play)footer(a,'撳開裝住'+names[a.target]+'嗰籠！','撳一下揭曉，揀啱就過關。');
     else footer(a,'睇實，換緊位！','換位 '+Math.min(a.idx+1,a.swaps.length)+' / '+a.swaps.length+'　·　停低先可以揀');

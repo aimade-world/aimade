@@ -2,14 +2,17 @@
 // en/share/, from tools/share-page.cjs), the links in the footer of index.html and the addresses in sitemap.xml.
 // Run after editing the list: node tools/build-play.cjs   (add --check to verify without writing)
 // V is the cache version of the game files; DAY is the date search engines are told the pages last changed.
-const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228d',DAY='2026-12-28',SITE='https://aimade.world';
+const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),games=require('../play/games.js'),share=require('./share-page.cjs'),V='20261228e',DAY='2026-12-28',SITE='https://aimade.world';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const base=i=>(i?'/en':'')+'/play/',addr=(g,i)=>`${SITE}${base(i)}${g.slug}/`;
 const W={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],title:['｜免費網頁小遊戲 · AIMade',' – Free Browser Game, No Download · AIMade'],free:['免下載、免登入，手機和電腦都能玩。',' No download, no account. Plays on phones and computers.'],
   og:['｜打開就玩',' – Play instantly'],home:['更多遊戲','More games'],score:['分數','Score'],mute:['靜音','Mute'],noscript:['這個遊戲需要 JavaScript。','This game needs JavaScript.'],how:['玩法','How to play'],tips:['小貼士','Tips'],
   freeTitle:['免費、免下載','Free, nothing to install'],
-  about:[t=>`《${t}》是 AIMade 的免費網頁小遊戲：不用下載、不用登入，用手機或電腦的瀏覽器打開就能玩。打個暱稱就可以登上每週排行榜，榜單逢星期一重新開始。`,t=>`${t} is a free browser game from AIMade. There is nothing to download and no account to create: open it on a phone or a computer and play. Add a nickname to join the weekly leaderboard, which starts again every Monday.`],
-  made:['AIMade 用 AI 製作。你選擇上榜，成績才會送出。','Made by AIMade with AI. Your score is sent only if you join the board.'],other:['English','中文']};
+  about:[(t,by)=>`《${t}》由${by}用 AI 製作，在 AIMade 上架，是免費網頁小遊戲：不用下載、不用登入，用手機或電腦的瀏覽器打開就能玩。打個暱稱就可以登上每週排行榜，榜單逢星期一重新開始。`,(t,by)=>`${t} is a free browser game made with AI by ${by} and listed on AIMade. There is nothing to download and no account to create: open it on a phone or a computer and play. Add a nickname to join the weekly leaderboard, which starts again every Monday.`],
+  byNote:['用 AI 製作 · 在 AIMade 上架','Made with AI · Listed on AIMade'],
+  made:[by=>`${by} 用 AI 製作，在 AIMade 上架。你選擇上榜，成績才會送出。`,by=>`Made with AI by ${by} and listed on AIMade. Your score is sent only if you join the board.`],other:['English','中文']};
+// The maker's badge: first letter of the name on a colour picked from the name, the same rule as assets/arcade.js.
+const tint=name=>[...String(name)].reduce((n,ch)=>(n*31+ch.codePointAt(0))%997,7)%6,badge=name=>`<span class="avatar av${tint(name)}" aria-hidden="true">${esc([...name.trim()][0])}</span>`;
 const clubPage=require('./club-page.cjs');
 const clubIndex=require('./club-index.cjs');
 const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i]),o=1-i;const normal=`<!DOCTYPE html>
@@ -22,6 +25,7 @@ const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i])
 <meta name="theme-color" content="#0e0a20">
 <title>${title}${W.title[i]}</title>
 <meta name="description" content="${line}${W.free[i]}">
+<meta name="author" content="${esc(g.by)}">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="zh-Hant" href="${addr(g,0)}">
 <link rel="alternate" hreflang="en" href="${addr(g,1)}">
@@ -49,7 +53,7 @@ const page=(g,i)=>{const url=addr(g,i),title=esc(g.title[i]),line=esc(g.line[i])
 <header class="bar"><div class="side"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>${W.home[i]}</span></a></div><output id="score" aria-label="${W.score[i]}">0</output><div class="side"><button type="button" id="mute" aria-pressed="false" aria-label="${W.mute[i]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path class="wave" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="cross" d="M17 10l4 4M21 10l-4 4"/></svg></button></div></header>
 <main>
 <div id="stage"><canvas id="game" tabindex="0" role="img" aria-label="${title}"></canvas><div id="panel"><div class="card"><h2>${title}</h2><noscript><p>${W.noscript[i]}</p></noscript></div></div></div>
-<section class="about"><div id="board" hidden></div><h1>${title}</h1><p>${line}</p><h2>${W.how[i]}</h2><p>${esc(g.how[i])}</p><h2>${W.tips[i]}</h2><ul class="tips">${g.tips.map(t=>`<li>${esc(t[i])}</li>`).join('')}</ul><h2>${W.freeTitle[i]}</h2><p>${esc(W.about[i](g.title[i]))}</p><h2>${W.home[i]}</h2><ul class="more">${games.filter(x=>x!==g).map(x=>`<li><a href="${base(i)}${x.slug}/"><img src="/play/${x.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>${esc(x.title[i])}</span></a></li>`).join('')}</ul><p class="made">${W.made[i]} <a id="langLink" href="${base(o)}${g.slug}/" hreflang="${W.lang[o]}" lang="${W.lang[o]}">${W.other[i]}</a></p></section>
+<section class="about"><div id="board" hidden></div><h1>${title}</h1><p class="by">${badge(g.by)}<strong>${esc(g.by)}</strong><span>${W.byNote[i]}</span></p><p>${line}</p><h2>${W.how[i]}</h2><p>${esc(g.how[i])}</p><h2>${W.tips[i]}</h2><ul class="tips">${g.tips.map(t=>`<li>${esc(t[i])}</li>`).join('')}</ul><h2>${W.freeTitle[i]}</h2><p>${esc(W.about[i](g.title[i],g.by))}</p><h2>${W.home[i]}</h2><ul class="more">${games.filter(x=>x!==g).map(x=>`<li><a href="${base(i)}${x.slug}/"><img src="/play/${x.slug}/cover.jpg" alt="" width="1200" height="630" loading="lazy"><span>${esc(x.title[i])}</span></a></li>`).join('')}</ul><p class="made">${esc(W.made[i](g.by))} <a id="langLink" href="${base(o)}${g.slug}/" hreflang="${W.lang[o]}" lang="${W.lang[o]}">${W.other[i]}</a></p></section>
 </main>
 </body></html>
 `;return g.club?clubPage(normal,g,i,V):normal};

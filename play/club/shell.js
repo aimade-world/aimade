@@ -19,7 +19,7 @@ const pic={
 };
 const info={
  bus:['趕巴士！','架','撳一下跑一步，趕到就上車。睇吓你追到幾多架！','第一下開始倒數。撳畫面任何位置，每撳一下跑一步。到站後可以繼續追下一架，或者結算同朋友鬥。電腦亦可以撳空白鍵。'],
- fish:['魚蛋加餸戰','分','彈粒魚蛋入碗，再加粒燒賣考起朋友。','喺畫面向斜後拉，放手將魚蛋彈入碗。加餸後要自己再過關，先可以傳畀朋友。入碗最多 100 分，多試一次扣一分，每加一粒燒賣加 100 分。'],
+ fish:['魚蛋加餸戰','分','彈粒魚蛋入碗，再加粒燒賣考起朋友。','喺畫面向斜後拉，放手將魚蛋彈入碗。加餸後要自己再過關，先可以傳畀朋友。入碗最多 100 分，多試一次扣一分，每加一粒燒賣加 100 分，張枱擺得落就可以一直加。'],
  cafe:['茶記得我一個','碟','送餐畀有星星嘅枱，避開上一更嘅自己。','撳或者拖住伙記去星星枱，送完返中間攞餐。每更 10 秒，一共 5 更。分身會重複你之前嘅路線，幫你送餐，亦會撞瀉你手上嘅餐！'],
  van:['有落呀！','站','見到提示就撳實，力度去到綠格就放手。','站牌接近嗰陣，撳實按鈕，力度喺綠色範圍就放手。亦可自選開咪，對住手機嗌「有落！」。只喺裝置上量度音量，唔會上傳錄音。']
 };
@@ -299,7 +299,7 @@ document.addEventListener('click',async e=>{
  case 'clip':replay(true);break;
  case 'sound':enabled=!enabled;set('sound',+enabled);soundBtn();initAudio();sfx('pop');break;
  case 'custom':showCustom();break;
- case 'joinFish':{const v=$('fishCode').value.trim().toUpperCase();if(!/^FB[-A-Z2-9]{5,25}$/.test(v)){msg('請輸入有效挑戰碼。');break}code=v;day='';target=0;start();break}
+ case 'joinFish':{const v=$('fishCode').value.trim().toUpperCase();if(!/^FB[-A-Z2-9]{5,37}$/.test(v)){msg('請輸入有效挑戰碼。');break}code=v;day='';target=0;start();break}
  case 'race':case 'sendRace':
  if(!editBus($('steps').value+'.'+$('seconds').value)){msg('請填整數，平均每秒最多 14 步。');break}
  target=0;start();if(a==='sendRace')showShare();break;

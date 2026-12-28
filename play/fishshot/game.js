@@ -62,7 +62,7 @@ const Game = (() => {
   }
   function decode(str){
     let s=str.trim().split('#').pop().toUpperCase().replace(/[\s-]/g,'');
-    if(!/^FB[A-HJ-NP-Z2-9]{5,15}$/.test(s)||s.length%2===0)return null;
+    if(!/^FB[A-HJ-NP-Z2-9]{5,29}$/.test(s)||s.length%2===0)return null;
     const nums=Array.from(s.slice(2),ch=>letters.indexOf(ch)),list=[];
     while(nums.length>5){
       const q={x:46+11*nums.shift(),y:158+11*nums.shift()};
@@ -413,7 +413,7 @@ function header(c){
   }
   label(c,'出手 '+tries,45,21,15,C.ivory);
   line(c,[[90,10],[90,30]],'#88b494',1.4);
-  label(c,'加料 '+extras.length+'/5',140,21,15,C.gold);
+  label(c,'加料 '+extras.length+' 粒',140,21,15,C.gold);
   if(editor){
     const button=(x,s,f)=>{
       box(c,x,4,76,31,8,f,C.ink,1.8);label(c,s,x+38,21,15,C.ink);
@@ -434,10 +434,16 @@ function result(){
   const points=extras.length*100+Math.max(1,101-tries);
   const msg=(proof?'出題成功！':'')+'出手 '+tries+' 次，反彈 '+path.events.length+' 次入碗。'+
      (guest?'上手用咗 '+guest.count+' 次，重播可以對比路線。':'');
-  api.finish(points,msg,replay,{code,add:extras.length<5?add:null,tries});
+  api.finish(points,msg,replay,{code,add:extras.length<MAX&&room()?add:null,tries});
+}
+// A challenge code and its link hold up to 12 extra dumplings; the table itself usually fills up first.
+const MAX=12;
+function room(){
+  for(let y=158;y<=367;y+=11)for(let x=46;x<=354;x+=11)if(Game.legal(extras,{x,y}))return true;
+  return false;
 }
 function add(){
-  if(dead||mode!=='won'||extras.length>=5)return;
+  if(dead||mode!=='won'||extras.length>=MAX)return;
   previous={path,tries,guest,proof,extras:extras.slice()};
   ghost=null;guest=null;proof=false;clearAim();mode='place';tries=0;shine=null;
   wake();

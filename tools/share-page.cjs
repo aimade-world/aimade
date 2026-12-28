@@ -13,7 +13,7 @@ const S={lang:['zh-Hant','en'],locale:['zh_HK','en_US'],other:['English','中文
   shots:['遊戲廳現有的遊戲。你的遊戲會和它們排在一起。','Games already in the arcade. Yours will sit beside them.'],
   gainsTitle:['上架之後','What you get'],
   gains:[
-    [['首頁的位置','你的遊戲會出現在首頁「全部遊戲」，和 AIMade 自家遊戲輪流排列，最新上架的排最前。'],['A place on the home page','Your game joins “All games” on the home page, taking turns with AIMade’s own games, newest first.']],
+    [['首頁的位置','你的遊戲會出現在首頁「全部遊戲」，和遊戲廳現有的遊戲輪流排列，卡片上有你的名字，最新上架的排最前。'],['A place on the home page','Your game joins “All games” on the home page, taking turns with the games already there, with your name on its card, newest first.']],
     [['自己的作品頁','有封面、介紹和你用過的 AI 工具。訪客可以讚好、收藏，再一按就去到你的遊戲。'],['A page of its own','With a cover, a description and the AI tools you used. Visitors can like it, save it and open your game in one tap.']],
     [['找人試玩','還在開發？標示「測試版」並勾選「正在找測試者」，作品會掛上「找人試玩」。'],['Find playtesters','Still building? Mark it “Beta” and tick “Feedback and testers welcome”, and it carries a “Testers welcome” label.']],
     [['遊戲仍然是你的','我們只連去你的網址，不會複製、託管或改動你的遊戲。你隨時可以修改或下架。'],['It stays yours','We only link to your address. We do not copy, host or change your game, and you can edit or unlist it at any time.']]],

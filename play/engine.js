@@ -1,5 +1,5 @@
 'use strict';
-// Shared shell for AIMade's own games: canvas sizing, loop, input, sound, score, best score and sharing.
+// Shared shell for the games that run on AIMade: canvas sizing, loop, input, sound, score, best score and sharing.
 // A game file calls Play({reset,update,draw,tap,move,key}) and talks back through the object it receives.
 (()=>{
 const W=400,H=640,$=id=>document.getElementById(id);
@@ -50,7 +50,7 @@ const button=(label,cls,fn)=>{const b=document.createElement('button');b.type='b
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
 function showReady(){
   document.body.dataset.state='ready';const best=readBest(),card=el('div','card');
-  card.append(el('h2','',tx(info.title)),el('p','',tx(info.how)));if(dare)card.append(el('p','dare',T(`朋友拿到 ${dare} ${info.unit[0]}，贏過他！`,`A friend scored ${dare} ${info.unit[1]}. Beat it!`)));if(best)card.append(el('p','best',`${T('你的最佳','Your best')} ${best} ${tx(info.unit)}`));
+  card.append(el('h2','',tx(info.title)));if(info.by)card.append(el('p','maker',T('開發者：','By ')+info.by));card.append(el('p','',tx(info.how)));if(dare)card.append(el('p','dare',T(`朋友拿到 ${dare} ${info.unit[0]}，贏過他！`,`A friend scored ${dare} ${info.unit[1]}. Beat it!`)));if(best)card.append(el('p','best',`${T('你的最佳','Your best')} ${best} ${tx(info.unit)}`));
   const go=button(T('開始玩','Play'),'go',start);card.append(go);panel.replaceChildren(card);panel.hidden=false;go.focus({preventScroll:true});
 }
 function showOver(){

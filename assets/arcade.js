@@ -1,5 +1,5 @@
 'use strict';
-// Home page for AIMade's own games: the night street, live numbers, games wall and weekly leaders.
+// Home page for the games that run on AIMade: the night street, live numbers, games wall and weekly leaders.
 // The list lives in play/games.js; app.js decides when this shows.
 window.AIMadeArcade=(()=>{
   const words={title:['打開就玩。','Open and play.'],sub:['免下載、免登入。街上的電車、魚蛋檔、招牌和路人，點一下都是一款遊戲。','No download, no account. The tram, the stall, the sign and the man on the street are all games. Tap one.'],random:['隨機玩一款','Surprise me'],see:['看全部遊戲','See all games'],
@@ -38,8 +38,12 @@ ${link('drip',`${N(3,k=>`<path class="drop" style="animation-delay:${-k*.7}s" d=
   const stat=(key,n,i)=>`<div${key==='online'?' class="live"':''}><b>${fmt(n)}</b><span>${esc(words[key][i])}</span></div>`;
   // Real counts from the backend only. A number that is missing or zero is left out.
   const stats=i=>['online','today','visitors','plays'].filter(k=>number(totals?.[k])).map(k=>stat(k,totals[k],i)).join('');
-  const own=i=>games().map((g,n)=>{const b=best(g.slug),live=totals?.games?.[g.slug]||{},p=number(live.plays),on=number(live.online);return `<a class="play-card" href="${at(i)}${g.slug}/"><span class="play-cover"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630"${n>2?' loading="lazy"':''}>${on?`<span class="on">${esc(words.here[i]).replace('{n}',fmt(on))}</span>`:''}</span><strong>${esc(g.title[i])}</strong><span class="play-line">${esc(g.line[i])}</span><span class="play-meta"><span>${esc(g.tag[i])}</span>${p?`<span>${esc(words.times[i]).replace('{n}',fmt(p))}</span>`:''}${b?`<span>${esc(words.best[i])} ${fmt(b)}</span>`:''}</span></a>`});
-  // Creators' games take turns with the built-in ones, so neither group is buried under the other.
+  // Every card names its maker under the title, whether the game runs here or on a creator's own site.
+  // The badge colour comes from the name, so one maker keeps one colour across the wall.
+  const tint=name=>[...String(name??'')].reduce((n,ch)=>(n*31+ch.codePointAt(0))%997,7)%6;
+  const by=name=>`<span class="play-by"><span class="avatar av${tint(name)}" aria-hidden="true">${esc([...String(name??'').trim()][0]||'A')}</span><span>${esc(name)}</span></span>`;
+  const own=i=>games().map((g,n)=>{const b=best(g.slug),live=totals?.games?.[g.slug]||{},p=number(live.plays),on=number(live.online);return `<a class="play-card" href="${at(i)}${g.slug}/"><span class="play-cover"><img src="/play/${g.slug}/cover.jpg" alt="" width="1200" height="630"${n>2?' loading="lazy"':''}>${on?`<span class="on">${esc(words.here[i]).replace('{n}',fmt(on))}</span>`:''}</span><strong>${esc(g.title[i])}</strong>${by(g.by||'AIMade')}<span class="play-line">${esc(g.line[i])}</span><span class="play-meta"><span>${esc(g.tag[i])}</span>${p?`<span>${esc(words.times[i]).replace('{n}',fmt(p))}</span>`:''}${b?`<span>${esc(words.best[i])} ${fmt(b)}</span>`:''}</span></a>`});
+  // Creators' games take turns with the ones that run here, so neither group is buried under the other.
   // The last tile invites creators; it is not a game, so the count and the random pick leave it out.
   const add=i=>`<a class="play-card add-game" href="${pitch(i)}"><span class="play-cover"><span class="plus" aria-hidden="true">＋</span></span><strong>${esc(words.add[i])}</strong><span class="play-line">${esc(words.addLine[i])}</span><span class="play-meta"><span>${esc(words.addTag[i])}</span></span></a>`;
   function wall(i){const a=own(i),b=shared.map(x=>x.html),out=[];for(let n=0;n<Math.max(a.length,b.length);n++)out.push(a[n]||'',b[n]||'');return out.join('')+add(i)}
@@ -64,5 +68,5 @@ ${link('drip',`${N(3,k=>`<path class="drop" style="animation-delay:${-k*.7}s" d=
   function share(list){shared=(Array.isArray(list)?list:[]).filter(x=>/^[0-9a-f-]{36}$/i.test(x?.id||''));if(last[0])paint(last[1]==='en'?1:0)}
   const page=()=>/^#work\//.test(location.hash||'')||/[?&]w=/.test(location.search||'')?'work':'home';
   window.AIMadeBoard?.visit(page());window.AIMadeBoard?.stay?.(page,()=>{if(last[0])refresh(true)});
-  return {render,html,share};
+  return {render,html,share,tint};
 })();

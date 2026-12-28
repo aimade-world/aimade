@@ -1,4 +1,6 @@
-// AIMade's own games. The home page and every game page read this list; order here is display order.
+// Games that run on AIMade itself. The home page and every game page read this list; order here is display order.
+// `by` is the maker shown on the card and the game page, the same way a creator's name shows on a shared work.
+// A game without `by` takes the default at the bottom of this file.
 // Every text is [中文, English]. After editing, run `node tools/build-play.cjs` to refresh the pages and sitemap.
 // `tips` are printed on the game page for players and search engines: keep them true to the rules in game.js.
 (root=>{root.AIMadeGames=[
@@ -26,7 +28,7 @@
     "tips": [
       ["綠點只會畫出頭一段路線。第一球可以試吓向左下角拉大約 45 度。", "The green dots show only the start of the shot. Try pulling down and left at about 45 degrees on the opening board."],
       ["燒賣都會彈走魚蛋。射唔入，保留原本力度，改少少角度再試。", "The dumplings bounce the ball too. If you miss, keep the pull length steady and change the angle a little."],
-      ["一嘢入碗有 100 分，每多試一次少 1 分，最低有 1 分。每粒額外燒賣再加 100 分。", "A first-try shot earns 100 points. Each extra try costs one point down to a minimum of one. Each extra dumpling adds 100 points."]
+      ["一嘢入碗有 100 分，每多試一次少 1 分，最低有 1 分。每粒額外燒賣再加 100 分，張枱擺得落幾多粒就加幾多粒，最多 12 粒。", "A first-try shot earns 100 points. Each extra try costs one point down to a minimum of one. Each extra dumpling adds 100 points, for as many as the table will hold, up to 12."]
     ]
   },
   {
@@ -53,13 +55,13 @@
   },
   {
     "slug": "tower", "club": "tower", "title": ["菠蘿包疊疊樂", "Pineapple Bun Tower"], "color": "#ac511e",
-    "line": ["啱啱出爐嘅菠蘿包，夠唔夠穩陣疊到 20 個？", "Can you balance 20 fresh pineapple buns on one plate?"],
+    "line": ["啱啱出爐嘅菠蘿包，你可以疊到幾多個先冧？", "How many fresh pineapple buns can you balance on one plate?"],
     "how": ["睇住上面個包左右擺，對準下面個包就撳一下放低。第一個要對準隻碟。", "Watch the bun swing and tap anywhere to drop it. Aim for the plate first, then the centre of the bun on top."],
     "tag": ["平衡", "Balance"], "unit": ["個", "buns"],
     "tips": [
       ["白色虛線幫你睇落點。個包落緊嗰陣仲會向前飄少少。", "Use the dotted line to judge the landing. The bun keeps drifting a little as it falls."],
       ["連續幾個偏埋同一邊會越疊越斜。見到「正中」即係對得準。", "Several off-centre drops on the same side can tip the stack. 正中 means you landed squarely."],
-      ["每跌一個扣一粒心，接穩咗嘅包照計。跌三次就收工。", "A fallen bun costs a heart. The buns already standing still count. Three drops off the stack end the game."]
+      ["每跌一個扣一粒心，接穩咗嘅包照計。跌三次就收工，冇上限，疊得愈高愈難對準。", "A fallen bun costs a heart. The buns already standing still count. Three drops end the game. There is no top: the higher the stack, the harder it is to land."]
     ]
   },
   {
@@ -70,7 +72,7 @@
     "tips": [
       ["右邊係目標，左邊係而家嘅份量。放手嗰陣仲有奶茶喺半空，記得預早停。", "The right label is the target. The left shows the current level. Stop early to allow for the tea still in mid-air."],
       ["「斟少咗」即係未夠，「斟多咗」即係過咗。越斟越快，綠色範圍亦會收窄。", "斟少咗 means too little and 斟多咗 means too much. The stream speeds up and the green band narrows as you progress."],
-      ["斟啱 12 杯就贏，失手三次就收檔。", "Serve 12 good glasses to win. Three misses close the tea stall."]
+      ["冇杯數上限，斟到失手三次先收檔。過咗 12 杯，綠色範圍會再收窄。", "There is no limit on glasses: keep pouring until your third miss. Past 12 glasses the green band narrows again."]
     ]
   },
   {
@@ -81,7 +83,7 @@
     "tips": [
       ["籠蓋個號碼係位置。換位嗰陣，對眼跟住蒸籠行。", "The numbers mark positions. Keep your eyes on the moving basket as it changes places."],
       ["由四籠加到六籠，再加到九籠。越後面換位次數越多，揀嘅時間越短。", "Four baskets grow to six and then nine. Later rounds have more swaps and less time to choose."],
-      ["揀錯或者超時都會扣一粒心。用晒三粒心前認啱 12 籠就贏。", "A wrong pick or a timeout costs a heart. Find 12 orders before you lose all three hearts."]
+      ["揀錯或者超時都會扣一粒心。冇關數上限，用晒三粒心先完場。", "A wrong pick or a timeout costs a heart. There is no last round: play on until all three hearts are gone."]
     ]
   },
   {
@@ -217,10 +219,10 @@
       ['利是不一定在順路的高度，太勉強就不要拿。','Red packets are not always on your line. Leave the ones that are too far off.'],
       ['分數越高飛得越快，空隙也越來越窄，最窄大約是開始時的六成。','The plane flies faster as you score, and the gap narrows to a little under two-thirds of its starting size.']]},
   {slug:'colour',color:'#d9480f',title:['三秒記色','Colour Memory'],line:['看三秒，然後憑記憶把顏色調出來。','Look for three seconds, then mix it from memory.'],
-    how:['記住出現的顏色，再用色板和色條調出來。一共五題，每題最高 100 分。','Remember the colour, then mix it with the pad and the hue bar. Five rounds, up to 100 points each.'],unit:['分（滿分 500）','out of 500'],tag:['眼力','Eye'],
+    how:['記住出現的顏色，再用色板和色條調出來。每題最高 100 分，題數沒有上限；第三次低過及格線就結束。','Remember the colour, then mix it with the pad and the hue bar. Up to 100 points a round, with no limit on rounds: the third round under the pass mark ends the game.'],unit:['分','points'],tag:['眼力','Eye'],
     tips:[['先用色條定好是哪一種顏色，再在色板調深淺和鮮豔度。','Pick the hue on the bar first, then set brightness and saturation on the pad.'],
       ['分數按眼睛看到的差別計算，不是按數字差多少。','Scores follow how different the colours look to the eye, not how far apart the numbers are.'],
-      ['單題 95 分以上才算「神眼」。','Only 95 or more in a round earns “Eagle eye”.']]},
+      ['及格線由 50 分開始，每題升 3 分，最高 92 分。','The pass mark starts at 50 and climbs 3 points a round, up to 92.']]},
   {slug:'typhoon',color:'#2f5f8f',title:['十號風球','Typhoon No. 10'],line:['風雨從四面八方來，一把傘擋得住嗎？','Wind and rain from every side. One umbrella.'],
     how:['拖動手指或移動滑鼠（或按左右鍵）轉動雨傘，擋住吹來的雨水和雜物。每擋一件 1 分，被打中三次就結束。','Drag, move the mouse or use the arrow keys to turn the umbrella and block whatever blows in. Each block is a point. Three hits and the round is over.'],unit:['分','points'],tag:['防守','Defence'],
     tips:[['不論從哪一邊來，東西飛到你身邊所需的時間都一樣。','Whichever side it comes from, everything takes the same time to reach you.'],
@@ -336,4 +338,6 @@
     tips:[['船不會立刻停。全速時放手還會滑行一大段，要提早放手。','The ferry does not stop at once. At full speed it glides a long way after you let go, so release early.'],
       ['停在中間的綠色部分是「正中」，有 2 分；其餘黃色範圍 1 分。','Stopping on the green middle is dead centre, worth 2. The rest of the yellow zone is worth 1.'],
       ['4 分後會有逆流把船往回推，要輕輕點引擎才停得住。越後面，碼頭越窄。','From 4 points a head current pushes the ferry back, so feather the engine to hold your place. Piers also get narrower.']]}
-];if(typeof module!=='undefined')module.exports=root.AIMadeGames})(typeof window!=='undefined'?window:globalThis);
+];
+for(const g of root.AIMadeGames)g.by??=g.club?'街坊機舖':'千門製作組';
+if(typeof module!=='undefined')module.exports=root.AIMadeGames})(typeof window!=='undefined'?window:globalThis);

@@ -46,6 +46,14 @@ Free discovery and sharing of AI-assisted creations. Live: https://aimade.world/
 - The score-limit test now reads every migration whose file name contains `arcade`, so a later batch only needs its own migration file.
 - `cross` lets the player step back up to two rows; only a row reached for the first time scores or adds time.
 
+## Makers on every card, and no fixed top score (December 28, third change)
+- Every entry in `play/games.js` has a maker, `by`. A game that does not name one takes the default set at the bottom of that file (`街坊機舖` for the `club` games, `千門製作組` for the rest). Change a name there, or add `by` to one entry, then run `node tools/build-play.cjs`.
+- The maker shows the same way on every card of the home wall, whether the game runs here or is a creator's shared work: cover, title, badge and name, one line, then small facts. `by()` in `assets/arcade.js` and `sharedGame()` in `assets/app.js` must keep the same markup. The badge colour comes from the name (`tint`), with the same rule in `tools/build-play.cjs` for the game pages.
+- Each game page names its maker under the title, in its start card, in `<meta name="author">` and in the closing text. Use real makers only: a name here is a public statement of who made the game.
+- No game stops at a fixed score any more, so no board fills up with ties at the top. `colour` runs until the third round under a rising pass mark; `tower`, `tea` and `baskets` (in `play/club/foodgames.js`) run until the third miss; `fishshot` takes up to 12 extra dumplings, which is what a 40-character challenge code holds and about what the table fits. A new game must be open-ended too.
+- `20261228_arcade_open_scores.sql` raises the limits of those five games. Apply it to production before or together with this change: until then a score above the old limit is refused by the board.
+- `tests/open-scores.test.cjs` plays the five games with bots past their old targets.
+
 ## Eighteen more games (December 28)
 - `play/games.js` now lists 24 games. The 18 new ones (`slipper` to `mahjong`) follow the same pattern: one `game.js` each, a cover drawn in `tools/covers.html`, pages written by `tools/build-play.cjs`.
 - `play/engine.js` gained three shared helpers for them: `hearts()` for lives, `meter()` for the time bar and `heart()`. A game's `key(k, repeat)` now receives the key-repeat flag, and a round that could not get a ticket from the backend no longer asks for a nickname.

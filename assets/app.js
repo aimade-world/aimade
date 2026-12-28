@@ -136,7 +136,8 @@ async function loadSharedGames(){
     wall.share((data||[]).filter(w=>uuid(w.id)&&isPublicFeatured(w)&&!isOwnHome(w)).map(normalize).map(w=>({id:w.id,html:sharedGame(w)})));
   }catch{if(seq===sharedSeq)wall.share([])}
 }
-function sharedGame(w){return `<a class="play-card" href="#work/${w.id}"><span class="play-cover">${cover(w)}</span><strong>${esc(w.title||t('untitled'))}</strong><span class="play-line">${esc(w.description||accessLabel(w)||'')}</span><span class="play-meta"><span>${esc(w.owner_name||t('anonymous'))}</span>${w.likes_count?`<span>♥ ${w.likes_count}</span>`:''}</span></a>`}
+// Same card as a game that runs here: cover, title, maker, one line, then small facts.
+function sharedGame(w){const facts=[accessLabel(w),w.likes_count?'♥ '+w.likes_count:''].filter(Boolean);return `<a class="play-card" href="#work/${w.id}"><span class="play-cover">${cover(w)}</span><strong>${esc(w.title||t('untitled'))}</strong><span class="play-by"><span class="avatar av${window.AIMadeArcade?.tint?.(w.owner_name||t('anonymous'))??0}" aria-hidden="true">${esc(initial(w.owner_name||t('anonymous')))}</span><span>${esc(w.owner_name||t('anonymous'))}</span></span><span class="play-line">${esc(w.description||'')}</span>${facts.length?`<span class="play-meta">${facts.map(x=>`<span>${esc(x)}</span>`).join('')}</span>`:''}</a>`}
 async function loadFeatured(){
   // Never reuse an old public snapshot after a return, refresh or moderation change.
   clearFeatured();if(!sb||mode!=='home'||isFiltered())return;
