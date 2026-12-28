@@ -11,6 +11,7 @@
       ['疊到 14 層天色轉黃昏，28 層入黑，42 層以上滿天星。','The sky turns to sunset at 14 decks, dusk at 28 and a full night sky past 42.']]},
   {
     "slug": "shutter",
+    "aiRounds": 11,
     "by": "萬利遊戲",
     "color": "#186280",
     "title": [
@@ -50,6 +51,7 @@
   },
   {
     "slug": "roast",
+    "aiRounds": 13,
     "by": "萬利遊戲",
     "color": "#b93421",
     "title": [
@@ -89,6 +91,7 @@
   },
   {
     "slug": "taxi",
+    "aiRounds": 10,
     "by": "萬利遊戲",
     "color": "#bd3426",
     "title": [
@@ -128,6 +131,7 @@
   },
   {
     "slug": "curl",
+    "aiRounds": 12,
     "by": "萬利遊戲",
     "color": "#b5362f",
     "title": [
@@ -171,6 +175,7 @@
   },
   {
     "slug": "sign",
+    "aiRounds": 10,
     "by": "萬利遊戲",
     "color": "#44214f",
     "title": [
@@ -210,6 +215,7 @@
   },
   {
     "slug": "sparrow",
+    "aiRounds": 15,
     "by": "萬利遊戲",
     "color": "#176b5c",
     "title": [
@@ -249,6 +255,7 @@
   },
   {
     "slug": "estate",
+    "aiRounds": 12,
     "by": "萬利遊戲",
     "color": "#284377",
     "title": [
@@ -288,6 +295,7 @@
   },
   {
     "slug": "mail",
+    "aiRounds": 16,
     "by": "萬利遊戲",
     "color": "#3156a3",
     "title": [
@@ -327,6 +335,7 @@
   },
   {
     "slug": "bao",
+    "aiRounds": 18,
     "by": "萬利遊戲",
     "color": "#096956",
     "title": [
@@ -366,6 +375,7 @@
   },
   {
     "slug": "sampan",
+    "aiRounds": 11,
     "by": "萬利遊戲",
     "color": "#0d687f",
     "title": [

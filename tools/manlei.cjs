@@ -7,14 +7,15 @@ const rank=g=>(data[g.slug]||[]).map((v,j)=>({s:v,r:j+1})).sort((a,b)=>b.s-a.s||
 function stats(g,i){
  const a=rank(g);if(!a.length)return '';
  const u=where(i)+g.slug+'/';
- return '<section class="trials"><h3>'+(i?'AI playtest':'AI 試玩榜')+'<span>'+a.length+(i?' rounds':' 局')+'</span></h3>'+
- '<ol>'+a.slice(0,3).map((x,j)=>'<li><a href="'+u+'?c='+x.s+'"><b>'+['01','02','03'][j]+'</b> '+(i?'Round '+x.r:'第 '+x.r+' 局')+' <strong>'+x.s+' '+esc(g.unit[i])+' ↗</strong></a></li>').join('')+'</ol>'+
- '<p>'+(i?'Playtest rounds are separate from the player leaderboard. Choose a result to beat.':'撳成績接受挑戰。試玩局數同分數獨立計算，唔計入玩家榜。')+'</p></section>';
+ return '<section class="trials"><h3>'+(i?'AI playtest rankings':'萬利遊戲 · AI 試玩榜')+'<span>'+a.length+(i?' rounds':' 局')+'</span></h3>'+
+ '<ol>'+a.slice(0,3).map(x=>'<li><a href="'+u+'?c='+x.s+'"><b>'+String(1+a.findIndex(entry=>entry.s===x.s)).padStart(2,'0')+'</b> '+(i?'Round '+x.r:'第 '+x.r+' 局')+' <strong>'+x.s+' '+esc(g.unit[i])+' ↗</strong></a></li>').join('')+'</ol>'+
+ '<p>'+(i?'Ties share a rank. Pick a score to beat. Playtests stay off the player leaderboard.':'撳成績接受挑戰，同分並列。試玩紀錄唔計入玩家榜。')+'</p></section>';
 }
 function patch(page,g,i,V){
  const u=where(i)+'manlei/';
  return page.replace(/^<link [^\n]*fonts\.(?:googleapis|gstatic)\.com[^\n]*\n/gm,'')
  .replace(" https://fonts.googleapis.com; font-src https://fonts.gstatic.com;","; font-src 'self';")
+ .replace('<script defer src="/play/engine.js','<script defer src="/play/manlei/locale.js?v='+V+'"></script>\n<script defer src="/play/engine.js')
  .replace('</head>','<link rel="stylesheet" href="/play/manlei/wan.css?v='+V+'">\n</head>')
  .replace('<div id="board" hidden></div>', '<a class="ml-back" href="'+u+'">← '+(i?'More by 萬利遊戲':'萬利遊戲 · 揀其他遊戲')+'</a>'+stats(g,i)+'<div id="board" hidden></div>')
  .replace(/<img [^>]*loading="lazy"[^>]*>/g,'')

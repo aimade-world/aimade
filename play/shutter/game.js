@@ -2,18 +2,29 @@
 // A long exposure needs a steady finger. Water/current speeds are in logical pixels per second.
 Play(P=>{
  const {g,box,dot,text,T,clamp,rand}=P, navy='#1a2142',milk='#fff6dc',lime='#bcff69',gold='#ffcc53';
- let t,remain,x,y,elapsed,speed,dir,row,px,py,held,focus,flash,combo,shots,last,ended;
+ let t,remain,x,y,elapsed,speed,dir,row,px,py,held,focus,flash,combo,shots,last,ended,keyboard;
  const gradient=(y0,y1,...colors)=>{const f=g.createLinearGradient(0,y0,0,y1);colors.forEach((s,k)=>f.addColorStop(k/(colors.length-1),s));return f};
  const stroke=(v,c,w=2,fill)=>{g.beginPath();v.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));if(fill){g.closePath();g.fillStyle=fill;g.fill()}if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke()}};
  const poly=(v,c)=>stroke(v,c,0,c);
  function reset(){
-   t=elapsed=shots=flash=combo=focus=0;remain=18;held=ended=false;px=200;py=354;x=110;y=row=333;dir=1;speed=71;last='';
+   t=elapsed=shots=flash=combo=focus=0;remain=18;held=ended=keyboard=false;px=200;py=354;x=110;y=row=333;dir=1;speed=71;last='';
  }
  function move(a,b){px=clamp(a,12,388);py=clamp(b,50,550)}
- function tap(a,b){if(!ended){held=true;move(a,b)}}
+ function tap(a,b){if(!ended){keyboard=false;held=true;move(a,b)}}
  function release(){held=false;focus=0}
+ function key(k){
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','Enter'].includes(k))return;
+   if(!keyboard){keyboard=true;move(x,y)}
+ }
  function update(dt){
    if(ended)return;
+   if(keyboard){
+     const b=P.keys;
+     if(held&&!b[' ']&&!b.Enter)release();
+     held=!!(b[' ']||b.Enter);
+     const dx=Number(!!b.ArrowRight)-Number(!!b.ArrowLeft),dy=Number(!!b.ArrowDown)-Number(!!b.ArrowUp);
+     move(px+dx*dt*285,py+dy*dt*285);
+   }
    t+=dt;elapsed+=dt;remain-=dt;flash=Math.max(0,flash-dt);
    if(remain<=0){ended=true;P.over();return}
    x+=dir*dt*speed;y=row+Math.sin(t*2.65)*7+Math.sin(t*1.4)*Math.min(26,shots*3);
@@ -87,23 +98,23 @@ Play(P=>{
  }
  function draw(){
    g.lineJoin='round';g.lineCap='round';sky();junk(x,y);
-   const ax=held?px:x,ay=held?py:y,locked=held&&Math.hypot(px-x,py-y)<=54;
-   const c=locked?lime:milk;
+   const ax=held||keyboard?px:x,ay=held||keyboard?py:y,locked=held&&Math.hypot(px-x,py-y)<=54;
+   const c=flash&&P.calm?gold:locked?lime:milk;
    for(const u of [-1,1])for(const v of [-1,1]){
      let p=ax+u*63,q=ay+v*58;
      const line=[[p-u*16,q],[p,q],[p,q-v*16]];
      stroke(line,navy,6);stroke(line,c,3);
    }
    if(held){dot(px,py,4,c);g.beginPath();g.arc(px,py,32,-1.57,-1.57+Math.PI*2*focus/.38);g.strokeStyle=lime;g.lineWidth=6;g.stroke()}
-   if(flash>.27)box(0,-100,400,850,0,'rgba(255,250,230,'+(flash-.27)*5+')');
+   if(!P.calm&&flash>.27)box(0,-100,400,850,0,'rgba(255,250,230,'+(flash-.27)*5+')');
    box(14,12,372,44,13,'#131731e8');
    dot(33,34,6,'#ff5859');text(T('維港','HK')+'  •  '+String(shots).padStart(2,'0'),48,34,17,milk,'left');
    text('ISO 400',212,34,13,'#b9c9da');text(Math.max(0,remain).toFixed(1)+'s',368,34,21,remain<4?'#ff9a7c':gold,'right');
    box(0,541,400,210,0,'#101925');box(0,541,400,4,0,'#60717b');
    dot(56,590,32,'#314056');dot(56,590,26,milk);dot(56,590,20,flash?'#fe9a53':'#fa4e46');
-   text(held?(locked?T('對焦中…','Focusing…'):T('跟住紅帆船！','Track the red sail!')):T('撳實紅帆船，跟住佢','Hold & follow the red sail'),104,574,18,milk,'left');
+   text(keyboard&&!held?T('方向鍵移動，撳實空白鍵','Arrows + hold Space'):held?(locked?T('對焦中…','Focusing…'):T('跟住紅帆船！','Track the red sail!')):T('撳實紅帆船，跟住佢','Hold & follow the red sail'),104,574,18,milk,'left');
    text(T('置中 +3 分  ·  連中 3 張 +5 分','Centre +3   /   Streak of 3  +5'),104,603,14,gold,'left');
    box(106,620,260,4,2,'#3b4753');box(106,620,260*clamp(focus/.38,0,1),4,2,lime);
  }
- return {reset,tap,move,release,update,draw};
+ return {reset,tap,move,release,key,update,draw};
 });

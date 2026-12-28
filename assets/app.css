@@ -164,3 +164,5 @@ body{overflow-x:clip}.brand .mark{background:var(--accent);color:var(--on)}nav a
 #games .ml-set{display:inline-flex;align-items:center;gap:9px;padding:7px 12px 7px 7px;margin:0 0 18px;border-radius:12px;border:1px solid #6a559a;background:#2d214b;color:#ffe486;font-size:15px;text-decoration:none;font-weight:800}
 #games .ml-set span{display:inline-block;border-radius:8px;padding:3px 8px;color:#21193c;background:#ffdc62;font-weight:900}
 #games .ml-set:hover{border-color:#ffdc62}
+
+#arcadeWall .play-meta .ml-qa{color:#9be2cf;font-weight:600}

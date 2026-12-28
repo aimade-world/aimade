@@ -69,3 +69,32 @@ test('Street arcade games use AIMade assets and direct, distinct links',()=>{
    }
  }
 });
+
+test('Man Lei challenges reflect the recorded playtests, separate from player totals',()=>{
+ const entries=games.filter(g=>g.by==='萬利遊戲');
+ const data=JSON.parse(read('play/manlei/runs.json'));
+ assert.deepEqual(Object.keys(data).sort(),entries.map(g=>g.slug).sort());
+ assert.equal(entries.length,10);
+ const sum=entries.reduce((n,g)=>n+data[g.slug].length,0);
+ for(const base of ['/play/','/en/play/']){
+   const menu=read(base.slice(1)+'manlei/index.html');
+   assert(menu.includes(String(sum)));
+   assert.equal((menu.match(/class="beat"/g)||[]).length,10);
+   for(const g of entries){
+     const scores=data[g.slug],route=base+g.slug+'/';
+     assert(scores.length>=10&&scores.length<=18,g.slug);
+     assert.equal(scores.length,g.aiRounds);
+     assert(scores.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=99999));
+     const best=[...scores].sort((a,b)=>b-a).slice(0,3);
+     assert(menu.includes('href="'+route+'?c='+best[0]+'"'),g.slug);
+     const page=read(route.slice(1)+'index.html');
+     const trial=page.split('<section class="trials">')[1].split('</section>')[0];
+     assert(page.includes('id="board" hidden'));
+     assert(!page.includes('fonts.googleapis.com'));
+     assert(page.includes('src="/play/manlei/locale.js?'));
+     assert.deepEqual([...trial.matchAll(/\?c=(\d+)"/g)].map(m=>+m[1]),best);
+     assert.deepEqual([...trial.matchAll(/<b>0(\d)<\/b>/g)].map(m=>+m[1]),best.map(s=>best.indexOf(s)+1));
+   }
+ }
+ assert(!/\b(?:aiRounds|manlei\/runs)\b/.test(read('play/board.js')));
+});
