@@ -4,7 +4,7 @@
 window.AIMadeArcade=(()=>{
   const words={title:['打開就玩。','Open and play.'],sub:['免下載、免登入。街上的電車、魚蛋檔、招牌和路人，點一下都是一款遊戲。','No download, no account. The tram, the stall, the sign and the man on the street are all games. Tap one.'],random:['隨機玩一款','Surprise me'],see:['看全部遊戲','See all games'],
     games:['全部遊戲','All games'],best:['你的最佳','Your best'],ranks:['本週榜首','This week’s leaders'],ranksSub:['每週一重新開始，打個暱稱就能上榜。','Resets every Monday. A nickname is all you need.'],open:['第一名等你','First place is open'],
-    online:['人在線','online now'],today:['今日到訪','visitors today'],visitors:['累計到訪','visits so far'],times:['{n} 次遊玩','{n} plays'],here:['{n} 人在玩','{n} playing'],
+    online:['人在線','online now'],today:['今日到訪','visitors today'],visitors:['累計到訪','visits so far'],all:['款遊戲','games'],times:['{n} 次遊玩','{n} plays'],here:['{n} 人在玩','{n} playing'],
     maker:['用 AI 做了遊戲？放上來讓人玩 →','Made a game with AI? List it here →'],add:['你的遊戲放這裡','Your game goes here'],addLine:['用 AI 做了遊戲？貼上連結就能上架，免費。','Made a game with AI? Paste its link to list it. Free.'],addTag:['上架遊戲','List a game'],foot:['上架你的遊戲','List your game']};
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const games=()=>(Array.isArray(window.AIMadeGames)?window.AIMadeGames:[]).filter(g=>/^[a-z0-9-]+$/.test(g?.slug||''));
@@ -36,8 +36,10 @@ ${link('drip',`${N(3,k=>`<path class="drop" style="animation-delay:${-k*.7}s" d=
 </svg>`;
   }
   const stat=(key,n,i)=>`<div${key==='online'?' class="live"':''}><b>${fmt(n)}</b><span>${esc(words[key][i])}</span></div>`;
-  // Real counts from the backend only. A number that is missing or zero is left out.
-  const stats=i=>['online','today','visitors'].filter(k=>number(totals?.[k])).map(k=>stat(k,totals[k],i)).join('');
+  // The number of games is always there. The rest are real counts from the backend only: one that is missing or zero
+  // is left out, and the two visit counts also wait until they reach FROM, so a young site is not summed up by a small number.
+  const FROM={today:100,visitors:1000};
+  const stats=i=>stat('all',games().length+shared.length,i)+['online','today','visitors'].filter(k=>number(totals?.[k])>=(FROM[k]||1)).map(k=>stat(k,totals[k],i)).join('');
   // Every card names its maker under the title, whether the game runs here or on a creator's own site.
   // The badge colour comes from the name, so one maker keeps one colour across the wall.
   const tint=name=>[...String(name??'')].reduce((n,ch)=>(n*31+ch.codePointAt(0))%997,7)%6;

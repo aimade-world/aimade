@@ -5,8 +5,10 @@ const root=path.join(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'
 const paper=()=>new Proxy({},{get:(o,k)=>k in o?o[k]:/Gradient$/.test(String(k))?()=>({addColorStop:noop}):noop,set:(o,k,v)=>(o[k]=v,true)});
 
 function colour(exact,rounds){
-  let score=0,over=false,def,played=0;const g=paper();
-  const P=new Proxy({W:400,H:640,T:zh=>zh,g,keys:{},rand:(a,b)=>a+Math.random()*(b-a),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),add(n){score+=n},over(){over=true}},{get:(o,k)=>k in o?o[k]:noop});
+  let score=0,over=false,def,played=0,seed=20261230;const g=paper();
+  // The same colours every run: a grey target would make the opposite colour a near miss and the result a matter of luck.
+  const random=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};
+  const P=new Proxy({W:400,H:640,T:zh=>zh,g,keys:{},rand:(a,b)=>a+random()*(b-a),clamp:(v,a,b)=>Math.max(a,Math.min(b,v)),add(n){score+=n},over(){over=true}},{get:(o,k)=>k in o?o[k]:noop});
   vm.runInNewContext(read('play/colour/game.js'),{Play:make=>{def=make(P)}});def.reset();
   for(let f=0;f<60*600&&!over&&played<rounds;f++){
     const s=def.peek();
